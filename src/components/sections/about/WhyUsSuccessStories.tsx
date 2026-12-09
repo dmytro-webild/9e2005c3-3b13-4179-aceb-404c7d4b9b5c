@@ -104,12 +104,12 @@ const SUCCESS_STORIES: SuccessStory[] = [
   }
 ];
 
-const CLIENT_LOGOS = [
-  { name: "KCB Group", tag: "Financial Services" },
-  { name: "Equity Group", tag: "Banking & Capital" },
-  { name: "Apex Capital", tag: "Private Equity" },
-  { name: "Safari Growth", tag: "Ventures" },
-  { name: "East Africa Healthcare", tag: "Hospitality & Care" }
+const SECTOR_TAGS = [
+  "Financial Services",
+  "Banking & Capital",
+  "Private Equity",
+  "Ventures",
+  "Hospitality & Healthcare"
 ];
 
 type WhyUsSuccessStoriesProps = {
@@ -289,15 +289,14 @@ export default function WhyUsSuccessStories({
             Trusted by leading financial, corporate & healthcare institutions across East Africa
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:gap-6">
-            {CLIENT_LOGOS.map((item, idx) => (
+            {SECTOR_TAGS.map((sector, idx) => (
               <div
                 key={idx}
                 className="group flex items-center gap-2 rounded-full border border-border/60 bg-card/60 px-4 py-2 transition-all duration-300 hover:border-accent/50 hover:bg-card"
               >
                 <span className="font-mono text-xs font-semibold text-foreground group-hover:text-accent transition-colors duration-300">
-                  {item.name}
+                  {sector}
                 </span>
-                <span className="text-[0.65rem] text-muted-foreground font-mono">({item.tag})</span>
               </div>
             ))}
           </div>

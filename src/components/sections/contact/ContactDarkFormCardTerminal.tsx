@@ -178,19 +178,6 @@ const ContactDarkFormCardTerminal = ({
                 ))}
               </div>
               <motion.div {...fieldMotion(reduce, 4)} className="flex min-w-0 flex-col gap-2">
-                <label htmlFor={`${uid}-company`} className="text-[length:var(--text-body)] leading-[1.4] [overflow-wrap:anywhere]">
-                  {text.company}
-                </label>
-                <input
-                  id={`${uid}-company`}
-                  name="company"
-                  autoComplete="organization"
-                  placeholder={hint.company}
-                  disabled={form.sent}
-                  className="w-full min-w-0 border-0 border-b border-deep-foreground/25 bg-transparent pb-3 pt-1 text-[length:var(--text-body)] text-deep-foreground outline-none transition-colors duration-300 placeholder:text-deep-foreground/60 focus:border-accent disabled:opacity-60"
-                />
-              </motion.div>
-              <motion.div {...fieldMotion(reduce, 5)} className="flex min-w-0 flex-col gap-2">
                 <label htmlFor={`${uid}-topic`} className="text-[length:var(--text-body)] leading-[1.4] [overflow-wrap:anywhere]">
                   {`${text.topic} *`}
                 </label>
@@ -224,7 +211,7 @@ const ContactDarkFormCardTerminal = ({
                   />
                 )}
               </motion.div>
-              <motion.div {...fieldMotion(reduce, 6)} className="mt-[clamp(0.25rem,1vw,0.75rem)] flex flex-col gap-3">
+              <motion.div {...fieldMotion(reduce, 5)} className="mt-[clamp(0.25rem,1vw,0.75rem)] flex flex-col gap-3">
                 <button type="submit" disabled={form.sent || form.sending} aria-live="polite" className="btn-primary min-h-[3.6875rem] w-full tracking-[0.12375rem] before:bg-deep-foreground hover:text-deep focus-visible:text-deep disabled:cursor-default disabled:opacity-60">
                   <p className="btn-label">{form.sending ? sendingText : form.failed ? errorText : submitText}</p>
                 </button>
