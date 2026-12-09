@@ -1,5 +1,5 @@
 import HeroParticleTruck from "@/components/sections/hero/HeroParticleTruck";
-import AboutCentredStatementLogos from "@/components/sections/about/AboutCentredStatementLogos";
+import WhyUsSuccessStories from "@/components/sections/about/WhyUsSuccessStories";
 import FeaturesExpandCards from "@/components/sections/features/FeaturesExpandCards";
 import GalleryParticleYard from "@/components/sections/gallery/GalleryParticleYard";
 import CtaParticleDust from "@/components/sections/statement/CtaParticleDust";
@@ -37,27 +37,11 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="about" data-webild-section="AboutCentredStatementLogos" data-webild-section-id="AboutCentredStatementLogos-1" data-section="about">
-        <AboutCentredStatementLogos
-          label="Why Us"
-          title="Grounded in Nairobi, built for regional scale"
-          items={[
-            {
-              name: "KCB Group"
-            },
-            {
-              name: "Equity Group"
-            },
-            {
-              name: "Apex Capital"
-            },
-            {
-              name: "Safari Growth"
-            },
-            {
-              name: "East Africa"
-            }
-          ]}
+      <div id="about" data-webild-section="WhyUsSuccessStories" data-webild-section-id="WhyUsSuccessStories-1" data-section="about">
+        <WhyUsSuccessStories
+          label="WHY US · CLIENT SUCCESS STORIES"
+          title="How We've Helped Clients Across East Africa"
+          description="Proven strategic, financial, and operational advisory for enterprises navigating Kenya, Nigeria, Somalia, and key sectors like healthcare and hospitality."
         />
       </div>
 

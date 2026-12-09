@@ -10,16 +10,16 @@ export default function Layout() {
           brand="Zen Advisory"
           navItems={[
             {
+              name: "About Us",
+              href: "#about"
+            },
+            {
               name: "Services",
               href: "#platform"
             },
             {
               name: "Impact",
               href: "#work"
-            },
-            {
-              name: "About Us",
-              href: "#about"
             },
             {
               name: "Contact",

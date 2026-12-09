@@ -10,15 +10,15 @@
 
 /* webild:theme-ai */
 :root {
-  --primary-cta: #0f3240;
-  --primary-cta-text: #ffffff;
-  --secondary-cta: #0b2029;
-  --secondary-cta-text: #e6f0f3;
-  --background-accent: #19e3f5;
+  --primary-cta: #d4af37;
+  --primary-cta-text: #040d14;
+  --secondary-cta: #0e2130;
+  --secondary-cta-text: #f0f5fa;
+  --background-accent: #e2bc59;
 
-  --background: #04131a;
-  --foreground: #e6f0f3;
-  --card: #0b2029;
+  --background: #040d14;
+  --foreground: #f0f5fa;
+  --card: #0a1824;
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
@@ -26,16 +26,16 @@
   --primary-foreground: var(--primary-cta-text);
   --secondary: var(--secondary-cta);
   --secondary-foreground: var(--secondary-cta-text);
-  --muted: #0b2029;
-  --muted-foreground: #98aeb6;
+  --muted: #0c1d2b;
+  --muted-foreground: #8fa4b8;
   --accent: var(--background-accent);
-  --accent-foreground: #071c26;
-  --deep: #0f2a35;
+  --accent-foreground: #040d14;
+  --deep: #07131e;
   --deep-foreground: #ffffff;
-  --destructive: #fb6b3c;
-  --destructive-foreground: #052424;
-  --border: #1b3640;
-  --input: #dadede;
+  --destructive: #e05244;
+  --destructive-foreground: #ffffff;
+  --border: #162d3f;
+  --input: #1a3348;
   --ring: var(--primary-cta);
 
   --font-heading: "Cormorant Garamond", "Helvetica Neue", Helvetica, Arial, sans-serif;
