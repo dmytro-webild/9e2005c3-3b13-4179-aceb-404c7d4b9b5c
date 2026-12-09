@@ -121,38 +121,38 @@ export default function HomePage() {
               label: "Projects completed"
             },
             {
-              value: 6,
+              value: 220,
               suffix: "+",
-              label: "Regional markets covered"
+              label: "Projects completed"
             }
-          ]}
-        />
-      </div>
+            ]}
+            />
+            </div>
 
-      <div id="cta-particle-dust-1" data-webild-section="CtaParticleDust" data-webild-section-id="CtaParticleDust-1" data-section="cta-particle-dust-1">
-        <CtaParticleDust
-          title="Navigate regional complexity with executive precision"
-          primaryCta={{
+            <div id="cta-particle-dust-1" data-webild-section="CtaParticleDust" data-webild-section-id="CtaParticleDust-1" data-section="cta-particle-dust-1">
+            <CtaParticleDust
+            title="Navigate regional complexity with executive precision"
+            primaryCta={{
             text: "Book Consultation",
             href: "#contact"
-          }}
-          secondaryCta={{
+            }}
+            secondaryCta={{
             text: "Our Capabilities",
             href: "#platform"
-          }}
-        />
-      </div>
+            }}
+            />
+            </div>
 
-      <div id="testimonial-particle-road-1" data-webild-section="TestimonialParticleRoad" data-webild-section-id="TestimonialParticleRoad-1" data-section="testimonial-particle-road-1">
-        <TestimonialParticleRoad
-          label="Client Voice"
-          quote="Zen Advisory reshaped our market expansion model, accelerating our regional growth by forty percent in twelve months."
-          name="Caleb Webb"
-          role="Managing Director"
-          company="Tech East Africa"
-          avatarSrc="https://img.b2bpic.net/free-photo/blue-shape-warehouse-nature-worker_1134-1231.jpg"
-        />
-      </div>
+            <div id="testimonial-particle-road-1" data-webild-section="TestimonialParticleRoad" data-webild-section-id="TestimonialParticleRoad-1" data-section="testimonial-particle-road-1">
+            <TestimonialParticleRoad
+            label="Client Voice"
+            quote="Zen Advisory reshaped our market expansion model, accelerating our regional growth by forty percent in twelve months."
+            name="Caleb"
+            role="Managing Director"
+            company="Tech Company"
+            avatarSrc="https://img.b2bpic.net/free-photo/blue-shape-warehouse-nature-worker_1134-1231.jpg"
+            />
+            </div>
 
       <div id="contact" data-webild-section="ContactDarkFormCardTerminal" data-webild-section-id="ContactDarkFormCardTerminal-1" data-section="contact">
         <ContactDarkFormCardTerminal
