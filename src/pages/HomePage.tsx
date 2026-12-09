@@ -37,14 +37,6 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="about" data-webild-section="WhyUsSuccessStories" data-webild-section-id="WhyUsSuccessStories-1" data-section="about">
-        <WhyUsSuccessStories
-          label="WHY US · CLIENT SUCCESS STORIES"
-          title="How We've Helped Clients Across East Africa"
-          description="Proven strategic, financial, and operational advisory for enterprises navigating Kenya, Nigeria, Somalia, and key sectors like healthcare and hospitality."
-        />
-      </div>
-
       <div id="platform" data-webild-section="FeaturesExpandCards" data-webild-section-id="FeaturesExpandCards-1" data-section="platform" data-gallery>
         <FeaturesExpandCards
           label="Our Expertise"
@@ -125,34 +117,42 @@ export default function HomePage() {
               suffix: "+",
               label: "Projects completed"
             }
-            ]}
-            />
-            </div>
+          ]}
+        />
+      </div>
 
-            <div id="cta-particle-dust-1" data-webild-section="CtaParticleDust" data-webild-section-id="CtaParticleDust-1" data-section="cta-particle-dust-1">
-            <CtaParticleDust
-            title="Navigate regional complexity with executive precision"
-            primaryCta={{
+      <div id="about" data-webild-section="WhyUsSuccessStories" data-webild-section-id="WhyUsSuccessStories-1" data-section="about">
+        <WhyUsSuccessStories
+          label="WHY US · CLIENT SUCCESS STORIES"
+          title="How We've Helped Clients Across East Africa"
+          description="Proven strategic, financial, and operational advisory for enterprises navigating Kenya, Nigeria, Somalia, and key sectors like healthcare and hospitality."
+        />
+      </div>
+
+      <div id="cta-particle-dust-1" data-webild-section="CtaParticleDust" data-webild-section-id="CtaParticleDust-1" data-section="cta-particle-dust-1">
+        <CtaParticleDust
+          title="Navigate regional complexity with executive precision"
+          primaryCta={{
             text: "Book Consultation",
             href: "#contact"
-            }}
-            secondaryCta={{
+          }}
+          secondaryCta={{
             text: "Our Capabilities",
             href: "#platform"
-            }}
-            />
-            </div>
+          }}
+        />
+      </div>
 
-            <div id="testimonial-particle-road-1" data-webild-section="TestimonialParticleRoad" data-webild-section-id="TestimonialParticleRoad-1" data-section="testimonial-particle-road-1">
-            <TestimonialParticleRoad
-            label="Client Voice"
-            quote="Zen Advisory reshaped our market expansion model, accelerating our regional growth by forty percent in twelve months."
-            name="Caleb"
-            role="Managing Director"
-            company="Tech Company"
-            avatarSrc="https://img.b2bpic.net/free-photo/blue-shape-warehouse-nature-worker_1134-1231.jpg"
-            />
-            </div>
+      <div id="testimonial-particle-road-1" data-webild-section="TestimonialParticleRoad" data-webild-section-id="TestimonialParticleRoad-1" data-section="testimonial-particle-road-1">
+        <TestimonialParticleRoad
+          label="Client Voice"
+          quote="Zen Advisory reshaped our market expansion model, accelerating our regional growth by forty percent in twelve months."
+          name="Caleb"
+          role="Managing Director"
+          company="Tech Company"
+          avatarSrc="https://img.b2bpic.net/free-photo/blue-shape-warehouse-nature-worker_1134-1231.jpg"
+        />
+      </div>
 
       <div id="contact" data-webild-section="ContactDarkFormCardTerminal" data-webild-section-id="ContactDarkFormCardTerminal-1" data-section="contact">
         <ContactDarkFormCardTerminal
@@ -175,7 +175,7 @@ export default function HomePage() {
           submitText="Submit enquiry"
           labels={{
             name: "Full name",
-            role: "Executive role",
+            role: "Role",
             phone: "Phone number",
             email: "Corporate email",
             company: "Organization name",
