@@ -2,7 +2,7 @@ import { useState, useRef } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { Building2, Stethoscope, Cpu, Globe, CheckCircle2, ChevronRight, MapPin } from "lucide-react";
+import { Building2, Stethoscope, Cpu, Globe, CheckCircle2, MapPin } from "lucide-react";
 import TerminalTitleSweep from "@/components/kit/TerminalTitleSweep";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
@@ -30,11 +30,11 @@ const SUCCESS_STORIES: SuccessStory[] = [
     title: "Getting a restaurant and lounge ready for opening",
     subtitle: "150-capacity venue · 45-person team onboarded · 10-week pre-opening programme",
     challenge:
-      "A 150-capacity venue in Kenya needed to recruit, onboard and train a 45-person team while putting its operating systems in place.",
+      "A 150-capacity venue in Kenya needed to recruit, onboard, and train a 45-person team while establishing operational systems.",
     solution:
-      "Zen designed a 10-week pre-opening programme. Hiring started with leadership and progressed to support roles. The programme covered pre-start administration, orientation and training by department, followed by two weeks of company standards training and mock service. Zen oversaw the installation of ERP, CRM and HR systems, onboarded marketing, bar and kitchen consultants, and clarified contractual obligations. The plan also set out salary bands, core HR policies and licensing requirements.",
+      "Zen designed a 10-week pre-opening programme covering leadership hiring, department orientation, and standards training. We oversaw ERP, CRM, and HR system setup, onboarded key consultants, and defined core HR policies.",
     outcome:
-      "The venue opened with a trained team and key systems in place. Zen supported the team before and after opening, with a roadmap for scaling operations.",
+      "The venue launched successfully with a trained team, integrated operating systems, and a clear roadmap for scaling operations.",
     icon: Building2,
     metrics: [
       { label: "Programme Duration", value: "10 Weeks" },
@@ -50,11 +50,11 @@ const SUCCESS_STORIES: SuccessStory[] = [
     title: "Launching a Nigerian ERP business in Kenya",
     subtitle: "Cross-border expansion · Local marketing management · Go-to-market execution",
     challenge:
-      "A Nigerian enterprise software provider needed local marketing support and market alignment to launch in Kenya.",
+      "A Nigerian enterprise software provider required local marketing strategy and stakeholder engagement to launch operations in Kenya.",
     solution:
-      "Zen managed the launch marketing strategy and its execution in Kenya. Our team localized the market position, coordinated stakeholder outreach, and managed end-to-end launch operations.",
+      "Zen managed the go-to-market launch and marketing execution in Kenya. Our team localized brand positioning, coordinated strategic outreach, and established local operational partnerships.",
     outcome:
-      "The launch was successful, establishing immediate brand presence in Kenya, and the client was pleased with how it was delivered.",
+      "The market launch succeeded seamlessly, establishing immediate brand presence and client acquisition in Kenya.",
     icon: Cpu,
     metrics: [
       { label: "Expansion Route", value: "Nigeria → Kenya" },
@@ -70,15 +70,15 @@ const SUCCESS_STORIES: SuccessStory[] = [
     title: "Preparing a hospital group for a systems upgrade",
     subtitle: "Multi-branch hospital group · IT infrastructure audit · Capital readiness",
     challenge:
-      "With funding expected, a multi-branch Kenyan hospital group needed to know which legacy systems to upgrade to ensure operational efficiency.",
+      "With capital funding expected, a multi-branch Kenyan hospital group needed to identify which legacy systems required upgrading.",
     solution:
-      "Zen audited the legacy systems across all hospital branches, identifying operational bottlenecks, tech integration gaps, and priority upgrade pathways.",
+      "Zen conducted a comprehensive audit across all hospital branches, mapping system bottlenecks, data integration gaps, and prioritizing high-impact infrastructure upgrade pathways.",
     outcome:
-      "Delivered a comprehensive technical roadmap and systems optimization plan, enabling seamless funding allocation and upgrade rollout.",
+      "Delivered a turnkey technical roadmap and optimization strategy, enabling confident capital deployment and system rollout.",
     icon: Stethoscope,
     metrics: [
       { label: "Audit Scope", value: "Multi-Branch" },
-      { label: "Infrastructure", value: "Legacy IT & ERP" },
+      { label: "Infrastructure", value: "Legacy IT Audit" },
       { label: "Investment Status", value: "Funding Ready" }
     ]
   },
@@ -90,11 +90,11 @@ const SUCCESS_STORIES: SuccessStory[] = [
     title: "Strategic expansion & institutional advisory in Somalia",
     subtitle: "Horn of Africa market entry · Financial governance · Compliance framework",
     challenge:
-      "A regional enterprise required institutional financial controls, compliance alignment, and operational structures to navigate expansion in Somalia.",
+      "A regional enterprise required robust financial governance, regulatory compliance, and operational structures for expansion into Somalia.",
     solution:
-      "Zen structured financial management controls, regulatory risk frameworks, and operational readiness protocols tailored for the Somali market context.",
+      "Zen structured comprehensive financial management controls, regulatory compliance frameworks, and operational readiness protocols tailored specifically for the Somali market context.",
     outcome:
-      "Secured institutional stability, strengthened financial integrity, and established a scalable operational presence in Somalia.",
+      "Secured institutional financial stability, ensured full regulatory compliance, and built a resilient operational presence.",
     icon: Globe,
     metrics: [
       { label: "Regional Coverage", value: "Somalia" },
@@ -126,7 +126,6 @@ export default function WhyUsSuccessStories({
   className
 }: WhyUsSuccessStoriesProps) {
   const [activeFilter, setActiveFilter] = useState<string>("all");
-  const [expandedId, setExpandedId] = useState<string | null>("kenya-hospitality");
   const reduce = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const isInView = useInView(sectionRef, { margin: "0px 0px -15% 0px" });
@@ -200,7 +199,6 @@ export default function WhyUsSuccessStories({
         <div className="mt-[clamp(2.5rem,5vw,4rem)] grid grid-cols-1 gap-[var(--gap)] lg:grid-cols-2 lg:gap-8">
           {filteredStories.map((story, i) => {
             const Icon = story.icon;
-            const isExpanded = expandedId === story.id;
 
             return (
               <motion.div
@@ -208,10 +206,7 @@ export default function WhyUsSuccessStories({
                 initial={reduce ? false : { opacity: 0, y: 30 }}
                 animate={reduce || isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
                 transition={{ duration: 0.7, delay: i * 0.1, ease: [0.19, 1, 0.22, 1] }}
-                className={cn(
-                  "group relative flex flex-col justify-between rounded-[var(--radius-card)] border border-border bg-card p-[clamp(1.5rem,3vw,2.5rem)] transition-all duration-500 hover:border-accent/50 hover:shadow-[0_8px_30px_color-mix(in_srgb,var(--accent)_12%,transparent)]",
-                  isExpanded ? "border-accent/50 bg-[color-mix(in_srgb,var(--card)_95%,var(--accent))]" : ""
-                )}
+                className="group relative flex h-full flex-col justify-between rounded-[var(--radius-card)] border border-border bg-card p-[clamp(1.5rem,3vw,2.5rem)] transition-all duration-500 hover:border-accent/50 hover:shadow-[0_8px_30px_color-mix(in_srgb,var(--accent)_12%,transparent)]"
               >
                 <div>
                   {/* Top Header Badge */}
@@ -238,7 +233,7 @@ export default function WhyUsSuccessStories({
                       {story.challenge}
                     </div>
 
-                    <div className={cn("transition-all duration-300", !isExpanded && "line-clamp-3 lg:line-clamp-none")}>
+                    <div>
                       <strong className="font-semibold text-foreground">Zen Approach: </strong>
                       {story.solution}
                     </div>
@@ -268,15 +263,6 @@ export default function WhyUsSuccessStories({
                       </div>
                     ))}
                   </div>
-
-                  {/* Toggle Detailed View for Mobile */}
-                  <button
-                    onClick={() => setExpandedId(isExpanded ? null : story.id)}
-                    className="mt-4 flex w-full items-center justify-center gap-1.5 font-mono text-[0.7rem] uppercase tracking-wider text-accent hover:underline lg:hidden cursor-pointer"
-                  >
-                    {isExpanded ? "Collapse Case Details" : "Read Full Case Detail"}
-                    <ChevronRight className={cn("h-3.5 w-3.5 transition-transform duration-300", isExpanded && "rotate-90")} />
-                  </button>
                 </div>
               </motion.div>
             );
