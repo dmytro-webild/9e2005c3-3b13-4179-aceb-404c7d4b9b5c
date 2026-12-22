@@ -7,7 +7,7 @@ import Media from "@/components/kit/Media";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-type Link = { text: string; href: string };
+type Link = { text: string; href: string; target?: string; rel?: string };
 type Column = { title: string; links: Link[] };
 
 type FooterNotchRevealProps = {
@@ -52,7 +52,7 @@ const FooterNotchReveal = ({ brand, logoSrc, note, columns = [], socials = [], c
                     <ul className="mt-[clamp(1.5rem,3vw,2.25rem)] flex flex-col gap-[0.6rem]">
                       {column.links.map((link, j) => (
                         <li key={`${j}-${link.text}`}>
-                          <a href={link.href} className="text-[length:var(--text-body-lg)] leading-[1.3] [overflow-wrap:anywhere] transition-colors duration-300 hover:text-accent">
+                          <a href={link.href} target={link.target} rel={link.rel} className="text-[length:var(--text-body-lg)] leading-[1.3] [overflow-wrap:anywhere] transition-colors duration-300 hover:text-accent">
                             {link.text}
                           </a>
                         </li>
@@ -65,7 +65,7 @@ const FooterNotchReveal = ({ brand, logoSrc, note, columns = [], socials = [], c
                     <ul className="flex flex-wrap gap-x-[1.25rem] gap-y-[0.75rem] sm:flex-col">
                       {socials.map((social, i) => (
                         <li key={`${i}-${social.text}`}>
-                          <a href={social.href} className="btn-link text-deep-foreground hover:text-accent">
+                          <a href={social.href} target={social.target} rel={social.rel} className="btn-link text-deep-foreground hover:text-accent">
                             {social.text}
                           </a>
                         </li>
