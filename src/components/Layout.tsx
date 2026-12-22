@@ -82,7 +82,9 @@ export default function Layout() {
           socials={[
             {
               text: "LinkedIn",
-              href: "#"
+              href: "https://www.linkedin.com/company/zen-advisory-limited/",
+              target: "_blank",
+              rel: "noopener noreferrer"
             },
             {
               text: "X",
