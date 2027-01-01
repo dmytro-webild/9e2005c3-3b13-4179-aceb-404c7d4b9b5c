@@ -5,41 +5,45 @@ import FooterNotchReveal from "@/components/sections/footer/FooterNotchReveal";
 export default function Layout() {
   return (
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="solid" data-card="deep" data-pattern="grid">
-      <header data-webild-section="Header">
+      <header data-webild-section="Header" className="print:hidden">
         <NavbarGlassPlate
           brand="Zen Advisory"
           navItems={[
             {
               name: "Services",
-              href: "#platform"
+              href: "/#platform"
             },
             {
               name: "Impact",
-              href: "#work"
+              href: "/#work"
             },
             {
               name: "About Us",
-              href: "#about"
+              href: "/#about"
+            },
+            {
+              name: "Business Lab",
+              href: "/business-lab"
             },
             {
               name: "Contact",
-              href: "#contact"
+              href: "/#contact"
             }
           ]}
           primaryButton={{
             text: "Book Consultation",
-            href: "#contact"
+            href: "/#contact"
           }}
           secondaryButton={{
             text: "Client Portal",
-            href: "#contact"
+            href: "/#contact"
           }}
         />
       </header>
       <main className="flex-grow" data-button="solid" data-card="deep" data-pattern="grid">
         <Outlet />
       </main>
-      <footer data-webild-section="Footer" data-section="footer">
+      <footer data-webild-section="Footer" data-section="footer" className="print:hidden">
         <FooterNotchReveal
           brand="Zen Advisory"
           note="Strategic, financial, and operational advisory services for enterprise growth in Nairobi and across East Africa."
@@ -49,15 +53,19 @@ export default function Layout() {
               links: [
                 {
                   text: "About Us",
-                  href: "#about"
+                  href: "/#about"
                 },
                 {
                   text: "Our Impact",
-                  href: "#work"
+                  href: "/#work"
+                },
+                {
+                  text: "Business Lab",
+                  href: "/business-lab"
                 },
                 {
                   text: "Contact Us",
-                  href: "#contact"
+                  href: "/#contact"
                 }
               ]
             },
@@ -66,15 +74,15 @@ export default function Layout() {
               links: [
                 {
                   text: "Corporate Strategy",
-                  href: "#platform"
+                  href: "/#platform"
                 },
                 {
                   text: "Financial Advisory",
-                  href: "#platform"
+                  href: "/#platform"
                 },
                 {
                   text: "Operational Excellence",
-                  href: "#platform"
+                  href: "/#platform"
                 }
               ]
             }
