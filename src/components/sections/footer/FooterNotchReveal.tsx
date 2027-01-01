@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { Link as RouterLink } from "react-router-dom";
 import { motion, useReducedMotion, useScroll, useTransform, type MotionStyle } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
@@ -34,13 +35,13 @@ const FooterNotchReveal = ({ brand, logoSrc, note, columns = [], socials = [], c
         <motion.div style={reduce ? undefined : ({ y } as MotionStyle)} className="mx-auto w-[var(--container)] pb-[clamp(1.5rem,3vw,2.5rem)] pt-[calc(var(--section-space)+2.5rem)]">
           <div className="grid gap-[clamp(3rem,6vw,4rem)] lg:grid-cols-12 lg:gap-x-[var(--gap)]">
             <div className="flex min-w-0 flex-col items-start gap-[clamp(1.5rem,3vw,2.5rem)] lg:col-span-4">
-              <a href="#" className="block max-w-full">
+              <RouterLink to="/" className="block max-w-full">
                 {logoSrc ? (
                   <Media src={logoSrc} alt={brand} loading="lazy" decoding="async" className="h-[2.4rem] w-auto max-w-[14rem] object-contain" />
                 ) : (
                   <p className="text-[length:var(--text-h3)] font-medium leading-none tracking-[-0.03em] [overflow-wrap:anywhere]">{brand}</p>
                 )}
-              </a>
+              </RouterLink>
               {note && <p className="max-w-[18rem] text-pretty text-[length:var(--text-small)] leading-[1.45] text-deep-foreground/70">{note}</p>}
             </div>
 
@@ -52,9 +53,15 @@ const FooterNotchReveal = ({ brand, logoSrc, note, columns = [], socials = [], c
                     <ul className="mt-[clamp(1.5rem,3vw,2.25rem)] flex flex-col gap-[0.6rem]">
                       {column.links.map((link, j) => (
                         <li key={`${j}-${link.text}`}>
-                          <a href={link.href} target={link.target} rel={link.rel} className="text-[length:var(--text-body-lg)] leading-[1.3] [overflow-wrap:anywhere] transition-colors duration-300 hover:text-accent">
-                            {link.text}
-                          </a>
+                          {link.href.startsWith("/") && !link.target ? (
+                            <RouterLink to={link.href} className="text-[length:var(--text-body-lg)] leading-[1.3] [overflow-wrap:anywhere] transition-colors duration-300 hover:text-accent">
+                              {link.text}
+                            </RouterLink>
+                          ) : (
+                            <a href={link.href} target={link.target} rel={link.rel} className="text-[length:var(--text-body-lg)] leading-[1.3] [overflow-wrap:anywhere] transition-colors duration-300 hover:text-accent">
+                              {link.text}
+                            </a>
+                          )}
                         </li>
                       ))}
                     </ul>

@@ -1,0 +1,488 @@
+import { useMemo, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+  ClipboardCheck,
+  Cpu,
+  Megaphone,
+  RotateCcw,
+  ShieldAlert,
+  Sparkles,
+  TrendingUp,
+  Users,
+} from "lucide-react";
+import TerminalTitleSweep from "@/components/kit/TerminalTitleSweep";
+import {
+  ASSESSMENT_QUESTIONS,
+  BUNDLE_INFO,
+  TOOLKITS,
+  type PillarId,
+  type ToolkitItem,
+} from "@/data/businessLabData";
+
+type ReadinessAssessmentProps = {
+  onPreviewToolkit: (selection: ToolkitItem | "bundle") => void;
+  onJumpToPlanner: () => void;
+};
+
+const EXPO_OUT = [0.19, 1, 0.22, 1] as const;
+
+const PILLAR_ICONS: Record<PillarId, typeof TrendingUp> = {
+  growth: TrendingUp,
+  marketing: Megaphone,
+  people: Users,
+  digital: Cpu,
+};
+
+const PILLAR_NAMES: Record<PillarId, string> = {
+  growth: "Growth & Strategy",
+  marketing: "Marketing & Communication",
+  people: "People & Operations",
+  digital: "Digital Transformation",
+};
+
+export default function ReadinessAssessment({
+  onPreviewToolkit,
+  onJumpToPlanner,
+}: ReadinessAssessmentProps) {
+  const reduce = useReducedMotion();
+  const [step, setStep] = useState(0);
+  const [answers, setAnswers] = useState<Record<string, 1 | 2 | 3>>({});
+  const [showResults, setShowResults] = useState(false);
+
+  const currentQuestion = ASSESSMENT_QUESTIONS[step];
+  const selectedScore = answers[currentQuestion.id];
+  const totalQuestions = ASSESSMENT_QUESTIONS.length;
+  const answeredCount = ASSESSMENT_QUESTIONS.filter((q) => Boolean(answers[q.id])).length;
+  const allAnswered = answeredCount === totalQuestions;
+  const firstUnansweredIndex = ASSESSMENT_QUESTIONS.findIndex((q) => !answers[q.id]);
+  const maxReachableStep = firstUnansweredIndex === -1 ? totalQuestions - 1 : firstUnansweredIndex;
+  const progressPct = showResults ? 100 : ((step + 1) / totalQuestions) * 100;
+
+  const result = useMemo(() => {
+    const rawTotal = ASSESSMENT_QUESTIONS.reduce((sum, q) => sum + (answers[q.id] ?? 0), 0);
+    const maxTotal = totalQuestions * 3;
+    const overallPct = Math.round((rawTotal / maxTotal) * 100);
+
+    const bucketScores: Record<PillarId, { sum: number; count: number }> = {
+      growth: { sum: 0, count: 0 },
+      marketing: { sum: 0, count: 0 },
+      people: { sum: 0, count: 0 },
+      digital: { sum: 0, count: 0 },
+    };
+
+    ASSESSMENT_QUESTIONS.forEach((q) => {
+      bucketScores[q.dimension].sum += answers[q.id] ?? 0;
+      bucketScores[q.dimension].count += 1;
+    });
+
+    const dimensions = (["growth", "marketing", "people", "digital"] as PillarId[]).map((id) => {
+      const b = bucketScores[id];
+      const pct = b.count > 0 ? Math.round((b.sum / (b.count * 3)) * 100) : 0;
+      return { id, label: PILLAR_NAMES[id], pct };
+    });
+
+    const sortedLowest = [...dimensions].sort((a, b) => a.pct - b.pct);
+    const topPriorityId = sortedLowest[0]?.id ?? "growth";
+    const recommendedKit = TOOLKITS.find((t) => t.id === topPriorityId) ?? TOOLKITS[0];
+    const lowCount = dimensions.filter((d) => d.pct <= 67).length;
+    const recommendBundle = lowCount >= 3;
+
+    const tier =
+      overallPct >= 80
+        ? "Scale Ready"
+        : overallPct >= 55
+          ? "Momentum Builder"
+          : "Foundation Stage";
+
+    return { overallPct, dimensions, topPriorityId, recommendedKit, recommendBundle, tier };
+  }, [answers, totalQuestions]);
+
+  const handleSelect = (score: 1 | 2 | 3) => {
+    setAnswers((prev) => ({ ...prev, [currentQuestion.id]: score }));
+  };
+
+  const handleNext = () => {
+    if (!selectedScore) return;
+    if (step < totalQuestions - 1) {
+      setStep((s) => s + 1);
+    } else if (allAnswered) {
+      setShowResults(true);
+    }
+  };
+
+  const handleBack = () => {
+    if (showResults) {
+      setShowResults(false);
+      setStep(totalQuestions - 1);
+    } else if (step > 0) {
+      setStep((s) => s - 1);
+    }
+  };
+
+  const handleRestart = () => {
+    setAnswers({});
+    setStep(0);
+    setShowResults(false);
+  };
+
+  const radius = 50;
+  const circumference = 2 * Math.PI * radius;
+  const dashOffset = circumference - (result.overallPct / 100) * circumference;
+
+  return (
+    <section
+      aria-label="Free Readiness Assessment"
+      className="relative py-[var(--section-space)] text-foreground"
+    >
+      <div className="mx-auto w-[var(--container)]">
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Left editorial column */}
+          <div className="lg:col-span-5">
+            <p className="mb-3 font-mono text-[length:var(--text-label)] font-semibold uppercase leading-[1.3] tracking-[var(--label-tracking)] text-accent">
+              Free Readiness Assessment
+            </p>
+            <TerminalTitleSweep
+              text="Not sure where to start?"
+              className="max-w-[14em] text-balance text-[length:var(--text-h1)] leading-none tracking-[-0.04em] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]"
+            />
+            <p className="mt-[clamp(1.25rem,2.4vw,1.75rem)] max-w-[34rem] text-pretty text-[length:var(--text-body)] leading-[1.5] text-muted-foreground">
+              Take a short business health check across growth, marketing, people, operations and technology. Get a suggested next step without sharing your contact information.
+            </p>
+
+            <ul className="mt-7 space-y-3.5">
+              {[
+                { icon: ClipboardCheck, text: "Five simple business questions" },
+                { icon: Sparkles, text: "Personalized toolkit recommendation" },
+                { icon: CheckCircle2, text: "No payment or sign-up in this demo" },
+              ].map((item) => {
+                const Icon = item.icon;
+                return (
+                  <li key={item.text} className="flex items-center gap-3 text-sm text-foreground/90">
+                    <span className="flex size-8 shrink-0 items-center justify-center rounded-full border border-accent/30 bg-accent/10 text-accent">
+                      <Icon className="h-4 w-4" />
+                    </span>
+                    <span>{item.text}</span>
+                  </li>
+                );
+              })}
+            </ul>
+
+            {/* Live step indicator dots */}
+            <div className="mt-8 rounded-[calc(var(--radius-card)*0.6)] border border-border/80 bg-card/60 p-4">
+              <div className="mb-2.5 flex items-center justify-between">
+                <span className="font-mono text-[0.65rem] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
+                  Assessment coverage
+                </span>
+                <span className="font-mono text-[0.6875rem] font-semibold text-accent">
+                  {answeredCount} / {totalQuestions} answered
+                </span>
+              </div>
+              <div className="grid grid-cols-5 gap-2">
+                {ASSESSMENT_QUESTIONS.map((q, idx) => {
+                  const answered = Boolean(answers[q.id]);
+                  const active = !showResults && idx === step;
+                  const canJump = !showResults && idx <= maxReachableStep;
+                  return (
+                    <button
+                      key={q.id}
+                      type="button"
+                      disabled={!canJump}
+                      onClick={() => {
+                        if (canJump) setStep(idx);
+                      }}
+                      aria-label={`Jump to question ${idx + 1}`}
+                      className={`h-2 rounded-full transition-all duration-300 ${
+                        canJump ? "cursor-pointer" : "cursor-not-allowed opacity-45"
+                      } ${
+                        answered
+                          ? "bg-accent"
+                          : active
+                            ? "bg-accent/55"
+                            : "bg-border"
+                      }`}
+                    />
+                  );
+                })}
+              </div>
+            </div>
+
+            <p className="mt-5 flex items-start gap-2 text-xs leading-relaxed text-muted-foreground/85">
+              <ShieldAlert className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+              <span>
+                A self-assessment, not individualized financial, HR, legal or technical advice.
+              </span>
+            </p>
+          </div>
+
+          {/* Right interactive card */}
+          <div className="relative mt-[0.875rem] lg:col-span-7">
+            <div
+              aria-hidden="true"
+              className="absolute bottom-[calc(100%-1px)] left-[14%] right-[14%] h-[0.875rem] bg-deep [clip-path:polygon(0.875rem_0,calc(100%-0.875rem)_0,100%_100%,0_100%)]"
+            />
+            <div className="overflow-hidden rounded-[var(--radius-card)] border border-border bg-deep shadow-[0_24px_70px_-20px_rgba(0,0,0,0.65)]">
+              {/* Top progress bar */}
+              <div className="h-1 w-full bg-border/60">
+                <motion.div
+                  className="h-full bg-accent"
+                  initial={false}
+                  animate={{ width: `${progressPct}%` }}
+                  transition={{ duration: reduce ? 0 : 0.45, ease: EXPO_OUT }}
+                />
+              </div>
+
+              <div className="p-[clamp(1.5rem,3.5vw,2.75rem)]">
+                <AnimatePresence mode="wait">
+                  {!showResults ? (
+                    <motion.div
+                      key={currentQuestion.id}
+                      initial={reduce ? false : { opacity: 0, x: 18 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={reduce ? undefined : { opacity: 0, x: -18 }}
+                      transition={{ duration: 0.32, ease: EXPO_OUT }}
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/70 pb-4">
+                        <span className="font-mono text-[0.7rem] font-semibold uppercase tracking-[var(--label-tracking)] text-accent">
+                          {currentQuestion.pillarLabel}
+                        </span>
+                        <span className="font-mono text-[0.725rem] text-muted-foreground">
+                          Question {step + 1} of {totalQuestions}
+                        </span>
+                      </div>
+
+                      <h3 className="mt-6 text-[length:var(--text-h3)] leading-[1.2] tracking-[-0.015em] text-deep-foreground [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]">
+                        {currentQuestion.question}
+                      </h3>
+
+                      <div className="mt-6 space-y-3" role="radiogroup" aria-label={currentQuestion.question}>
+                        {currentQuestion.options.map((opt) => {
+                          const isSelected = selectedScore === opt.score;
+                          return (
+                            <button
+                              key={opt.id}
+                              type="button"
+                              role="radio"
+                              aria-checked={isSelected}
+                              onClick={() => handleSelect(opt.score)}
+                              className={`group flex w-full cursor-pointer items-center gap-4 rounded-[calc(var(--radius-card)*0.5)] border px-4 py-4 text-left transition-all duration-250 ${
+                                isSelected
+                                  ? "border-accent bg-accent/12 text-foreground shadow-[0_0_24px_color-mix(in_srgb,var(--accent)_18%,transparent)]"
+                                  : "border-border bg-card/70 text-foreground/85 hover:border-accent/45 hover:bg-card"
+                              }`}
+                            >
+                              <span
+                                aria-hidden="true"
+                                className={`flex size-5 shrink-0 items-center justify-center rounded-full border transition-colors ${
+                                  isSelected
+                                    ? "border-accent bg-accent"
+                                    : "border-muted-foreground/50 group-hover:border-accent/70"
+                                }`}
+                              >
+                                {isSelected && <span className="size-2 rounded-full bg-accent-foreground" />}
+                              </span>
+                              <span className="text-[length:var(--text-small)] leading-snug sm:text-[length:var(--text-body)]">
+                                {opt.label}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      <div className="mt-8 flex flex-col-reverse items-stretch justify-between gap-3 border-t border-border/70 pt-5 sm:flex-row sm:items-center">
+                        <button
+                          type="button"
+                          onClick={handleBack}
+                          disabled={step === 0}
+                          className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-[var(--radius-button)] px-4 py-2.5 font-mono text-[0.7rem] font-semibold uppercase tracking-wider text-muted-foreground transition-colors hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40"
+                        >
+                          <ArrowLeft className="h-3.5 w-3.5" />
+                          Back
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={handleNext}
+                          disabled={step === totalQuestions - 1 ? !allAnswered : !selectedScore}
+                          className="btn-primary min-h-[3rem] px-6 disabled:cursor-not-allowed disabled:opacity-45"
+                        >
+                          <p className="btn-label inline-flex items-center gap-2">
+                            {step === totalQuestions - 1 ? "See my recommendation" : "Next question"}
+                            <ArrowRight className="h-3.5 w-3.5" />
+                          </p>
+                        </button>
+                      </div>
+
+                      <p className="mt-3 text-center text-xs text-muted-foreground sm:text-right">
+                        Select the answer that best describes your business today.
+                      </p>
+                    </motion.div>
+                  ) : (
+                    <motion.div
+                      key="assessment-results"
+                      initial={reduce ? false : { opacity: 0, y: 16 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={reduce ? undefined : { opacity: 0, y: -12 }}
+                      transition={{ duration: 0.4, ease: EXPO_OUT }}
+                      className="space-y-6"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/70 pb-4">
+                        <span className="font-mono text-[0.7rem] font-semibold uppercase tracking-[var(--label-tracking)] text-accent">
+                          Your Readiness Snapshot
+                        </span>
+                        <button
+                          type="button"
+                          onClick={handleRestart}
+                          className="inline-flex cursor-pointer items-center gap-1.5 font-mono text-[0.6875rem] uppercase tracking-wider text-muted-foreground transition-colors hover:text-accent"
+                        >
+                          <RotateCcw className="h-3 w-3" />
+                          Retake
+                        </button>
+                      </div>
+
+                      {/* Score ring + breakdown */}
+                      <div className="grid grid-cols-1 items-center gap-6 sm:grid-cols-[auto_1fr]">
+                        <div className="mx-auto flex flex-col items-center">
+                          <div className="relative size-32">
+                            <svg className="size-full -rotate-90" viewBox="0 0 120 120" aria-hidden="true">
+                              <circle
+                                cx="60"
+                                cy="60"
+                                r={radius}
+                                fill="none"
+                                stroke="var(--border)"
+                                strokeWidth="9"
+                              />
+                              <motion.circle
+                                cx="60"
+                                cy="60"
+                                r={radius}
+                                fill="none"
+                                stroke="var(--accent)"
+                                strokeWidth="9"
+                                strokeLinecap="round"
+                                strokeDasharray={circumference}
+                                initial={{ strokeDashoffset: reduce ? dashOffset : circumference }}
+                                animate={{ strokeDashoffset: dashOffset }}
+                                transition={{ duration: 0.9, ease: EXPO_OUT }}
+                              />
+                            </svg>
+                            <div className="absolute inset-0 flex flex-col items-center justify-center">
+                              <span className="font-mono text-2xl font-bold text-foreground">
+                                {result.overallPct}
+                              </span>
+                              <span className="font-mono text-[0.625rem] uppercase tracking-wider text-muted-foreground">
+                                / 100
+                              </span>
+                            </div>
+                          </div>
+                          <span className="mt-2 rounded-full border border-accent/35 bg-accent/10 px-3 py-0.5 font-mono text-[0.65rem] font-semibold uppercase tracking-wider text-accent">
+                            {result.tier}
+                          </span>
+                        </div>
+
+                        <div className="space-y-3">
+                          {result.dimensions.map((dim, index) => {
+                            const isFocus = dim.id === result.topPriorityId;
+                            return (
+                              <div key={dim.id}>
+                                <div className="mb-1 flex items-center justify-between gap-2 text-xs">
+                                  <span className={isFocus ? "font-semibold text-accent" : "text-foreground/85"}>
+                                    {dim.label}
+                                    {isFocus && (
+                                      <span className="ml-2 font-mono text-[0.6rem] uppercase tracking-wider text-accent/90">
+                                        Priority
+                                      </span>
+                                    )}
+                                  </span>
+                                  <span className="font-mono text-[0.7rem] text-muted-foreground">
+                                    {dim.pct}%
+                                  </span>
+                                </div>
+                                <div className="h-2 w-full overflow-hidden rounded-full bg-border/60">
+                                  <motion.div
+                                    className={`h-full rounded-full ${isFocus ? "bg-accent" : "bg-accent/55"}`}
+                                    initial={{ width: reduce ? `${dim.pct}%` : "0%" }}
+                                    animate={{ width: `${dim.pct}%` }}
+                                    transition={{ duration: 0.7, delay: index * 0.08, ease: EXPO_OUT }}
+                                  />
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      {/* Personalized recommendation */}
+                      <div className="rounded-[calc(var(--radius-card)*0.55)] border border-accent/40 bg-card p-5">
+                        <div className="flex items-start gap-3.5">
+                          {(() => {
+                            const RecIcon = PILLAR_ICONS[result.recommendedKit.id];
+                            return (
+                              <div className="flex size-10 shrink-0 items-center justify-center rounded-[var(--radius)] bg-accent text-accent-foreground">
+                                <RecIcon className="h-5 w-5" />
+                              </div>
+                            );
+                          })()}
+                          <div className="min-w-0">
+                            <p className="font-mono text-[0.65rem] font-semibold uppercase tracking-[var(--label-tracking)] text-accent">
+                              Recommended starting point
+                            </p>
+                            <h4 className="mt-1 text-2xl leading-tight text-foreground [font-family:var(--font-heading)]">
+                              {result.recommendedKit.title}
+                            </h4>
+                            <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                              {result.recommendedKit.description} Proposed price:{" "}
+                              <span className="font-mono text-foreground">{result.recommendedKit.priceLabel}</span>
+                              .
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
+                          <button
+                            type="button"
+                            onClick={() => onPreviewToolkit(result.recommendedKit)}
+                            className="btn-primary min-h-[2.875rem] px-5"
+                          >
+                            <p className="btn-label">Preview recommended kit</p>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={onJumpToPlanner}
+                            className="btn-secondary min-h-[2.875rem] border border-border bg-deep px-5"
+                          >
+                            <p className="btn-label">Try the 90-day planner</p>
+                          </button>
+                        </div>
+
+                        {result.recommendBundle && (
+                          <div className="mt-4 flex flex-col items-start justify-between gap-2 border-t border-border/70 pt-3.5 sm:flex-row sm:items-center">
+                            <p className="text-xs text-muted-foreground">
+                              Multiple pillars scored as high-impact. The{" "}
+                              <strong className="text-foreground">{BUNDLE_INFO.title}</strong> saves{" "}
+                              <span className="font-mono text-accent">KSh 1,500</span>.
+                            </p>
+                            <button
+                              type="button"
+                              onClick={() => onPreviewToolkit("bundle")}
+                              className="cursor-pointer whitespace-nowrap font-mono text-[0.6875rem] font-semibold uppercase tracking-wider text-accent underline underline-offset-4 hover:text-foreground"
+                            >
+                              Preview bundle
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -352,3 +352,15 @@
     transition: none;
   }
 }
+
+@media print {
+  .kit-pattern {
+    display: none !important;
+  }
+
+  body {
+    background: var(--background);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
