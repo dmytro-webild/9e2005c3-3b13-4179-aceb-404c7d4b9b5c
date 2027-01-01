@@ -19,6 +19,7 @@ type ContactDarkFormCardTerminalProps = {
   label?: string;
   title: string;
   description?: string;
+  email?: string;
   itemsTitle?: string;
   items?: string[];
   note?: string;
@@ -65,6 +66,7 @@ const ContactDarkFormCardTerminal = ({
   label,
   title,
   description,
+  email,
   itemsTitle,
   items = [],
   note,
@@ -91,7 +93,7 @@ const ContactDarkFormCardTerminal = ({
   });
   const text = { ...defaultLabels, ...labels };
   const hint = { ...defaultHints, ...placeholders };
-  const hasSide = items.length > 0 || !!note || logos.length > 0;
+  const hasSide = items.length > 0 || !!note || !!email || logos.length > 0;
 
   return (
     <section ref={sectionRef} aria-label={ariaLabel ?? title} className={cn("relative bg-background py-[var(--section-space)] text-foreground", className)}>
@@ -126,6 +128,19 @@ const ContactDarkFormCardTerminal = ({
                       </li>
                     ))}
                   </ol>
+                </div>
+              )}
+              {email && (
+                <div className="flex flex-col gap-1.5 border-t border-border pt-[clamp(1rem,2vw,1.5rem)]">
+                  <p className="font-mono text-[length:var(--text-label)] font-semibold uppercase leading-[1.3] tracking-[var(--label-tracking)] text-muted-foreground">
+                    Direct email
+                  </p>
+                  <a
+                    href={`mailto:${email}`}
+                    className="w-fit text-[length:var(--text-body-lg)] leading-[1.3] text-accent transition-colors duration-300 hover:text-foreground [overflow-wrap:anywhere]"
+                  >
+                    {email}
+                  </a>
                 </div>
               )}
               {note && (

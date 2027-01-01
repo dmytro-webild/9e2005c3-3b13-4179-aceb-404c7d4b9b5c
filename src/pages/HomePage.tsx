@@ -1,9 +1,9 @@
 import HeroParticleTruck from "@/components/sections/hero/HeroParticleTruck";
 import WhyUsSuccessStories from "@/components/sections/about/WhyUsSuccessStories";
+import LeadershipSection from "@/components/sections/about/LeadershipSection";
 import FeaturesExpandCards from "@/components/sections/features/FeaturesExpandCards";
 import GalleryParticleYard from "@/components/sections/gallery/GalleryParticleYard";
 import CtaParticleDust from "@/components/sections/statement/CtaParticleDust";
-import TestimonialParticleRoad from "@/components/sections/testimonial/TestimonialParticleRoad";
 import ContactDarkFormCardTerminal from "@/components/sections/contact/ContactDarkFormCardTerminal";
 import ParticleYardStage from "@/components/kit/ParticleYardStage";
 import LoaderNotchSplit from "@/components/loaders/LoaderNotchSplit";
@@ -20,18 +20,18 @@ export default function HomePage() {
         brand="Zen Advisory"
       />
 
-      <div id="home" data-webild-section="HeroParticleTruck" data-webild-section-id="HeroParticleTruck-1" data-section="home" data-scene>
+      <div id="home" data-section="home" data-scene className="scroll-mt-[6.5rem] lg:scroll-mt-[9rem]">
         <HeroParticleTruck
-          label="Zen Advisory"
-          title="East Africa Market Strategy"
-          description="We guide enterprises across Nairobi and East Africa through complex financial, strategic, and operational growth with regional depth."
+          label="Nairobi-based, East African expertise, Pan-African ambition."
+          title="Growth. People. Technology."
+          description="We help growing businesses and enterprise teams enter new markets, strengthen operations and make technology work for their people."
           primaryButton={{
-            text: "Explore Services",
-            href: "#platform"
+            text: "Book Consultation",
+            href: "#contact"
           }}
           secondaryButton={{
-            text: "Talk to Advisor",
-            href: "#contact"
+            text: "Our Capabilities",
+            href: "#platform"
           }}
           introDelay={2.1}
         />
@@ -39,51 +39,51 @@ export default function HomePage() {
 
       <div id="platform" data-webild-section="FeaturesExpandCards" data-webild-section-id="FeaturesExpandCards-1" data-section="platform" data-gallery className="scroll-mt-[6.5rem] lg:scroll-mt-[9rem]">
         <FeaturesExpandCards
-          label="Our Expertise"
-          title="Advisory services for regional growth"
-          description="Targeted corporate strategy, financial structuring, and operational alignment for enterprises navigating regional opportunities in East Africa."
+          label="Advisory Services"
+          title="Our Expertise"
+          description="Practical growth, marketing, people operations, and digital transformation advisory for growing businesses and enterprise teams."
           items={[
             {
-              label: "Strategy",
-              title: "Corporate Strategy",
-              description: "Aligning executive vision with regional market fundamentals and corporate growth goals across East Africa.",
+              title: "Growth strategy and market entry",
+              label: "Growth",
+              description: "Commercial planning, regional expansion readiness, and practical market entry execution across East Africa.",
               imageSrc: "https://img.b2bpic.net/free-photo/skyscraper-with-glass-facade-modern-building_1127-3842.jpg",
-              imageAlt: "Skyscraper with glass facade. Modern building.",
+              imageAlt: "Modern commercial glass architecture",
               cta: {
-                text: "Consult advisors",
+                text: "Learn More",
                 href: "#contact"
               }
             },
             {
-              label: "Finance",
-              title: "Financial Advisory",
-              description: "Capital structuring, treasury management, and asset optimization tailored for growing commercial enterprises.",
+              title: "Marketing and communication",
+              label: "Marketing",
+              description: "Positioning, local market campaigns, B2B launch support, and marketing team capability building.",
               imageSrc: "https://img.b2bpic.net/free-photo/modern-building-with-sparkle_1127-103.jpg",
-              imageAlt: "modern building with golden glass",
+              imageAlt: "Contemporary corporate headquarters facade",
               cta: {
-                text: "Consult advisors",
+                text: "Learn More",
                 href: "#contact"
               }
             },
             {
-              label: "Operations",
-              title: "Operational Excellence",
-              description: "Streamlining enterprise workflow models and operational capabilities to capture regional scale effectively.",
+              title: "HR consultancy and operational readiness",
+              label: "People",
+              description: "Structured hiring, onboarding, team training, core HR policies, and day-one operational readiness.",
               imageSrc: "https://img.b2bpic.net/free-photo/detail-shot-modern-architecture-facade_1359-831.jpg",
-              imageAlt: "detail shot of modern architecture facade",
+              imageAlt: "Architectural lines showing operational order",
               cta: {
-                text: "Consult advisors",
+                text: "Learn More",
                 href: "#contact"
               }
             },
             {
-              label: "Expansion",
-              title: "Market Entry",
-              description: "Navigating cross-border trade frameworks and regulatory landscapes across the East African Community.",
+              title: "Digital and technology transformation",
+              label: "Technology",
+              description: "Systems audits, upgrade prioritisation, ERP, CRM, and HRM setup, and partner tendering support.",
               imageSrc: "https://img.b2bpic.net/free-photo/modern-tokyo-street-background_23-2149394957.jpg",
-              imageAlt: "Modern tokyo street background",
+              imageAlt: "Vibrant modern commercial hub",
               cta: {
-                text: "Consult advisors",
+                text: "Learn More",
                 href: "#contact"
               }
             }
@@ -93,9 +93,8 @@ export default function HomePage() {
 
       <div id="work" data-webild-section="GalleryParticleYard" data-webild-section-id="GalleryParticleYard-1" data-section="work" className="scroll-mt-[6.5rem] lg:scroll-mt-[9rem]">
         <GalleryParticleYard
-          label="Our Impact"
-          title="Proven regional impact"
-          description="A track record built across high-growth sectors in Nairobi and broader East Africa."
+          label="Track Record"
+          title="Proven Regional Impact"
           items={[
             {
               value: 15,
@@ -118,15 +117,24 @@ export default function HomePage() {
 
       <div id="about" data-webild-section="WhyUsSuccessStories" data-webild-section-id="WhyUsSuccessStories-1" data-section="about" className="scroll-mt-[6.5rem] lg:scroll-mt-[9rem]">
         <WhyUsSuccessStories
-          label="WHY US · CLIENT SUCCESS STORIES"
+          label="CASE STUDIES · CLIENT WORK"
           title="How We've Helped Clients Across East Africa"
-          description="Proven strategic, financial, and operational advisory for enterprises navigating Kenya, Nigeria, Somalia, and key sectors like healthcare and hospitality."
+          description="Practical growth, marketing, people operations, and digital transformation advisory across Kenya, Nigeria, and Somalia."
         />
       </div>
 
-      <div id="cta-particle-dust-1" data-webild-section="CtaParticleDust" data-webild-section-id="CtaParticleDust-1" data-section="cta-particle-dust-1">
+      <div id="leadership" data-section="leadership" className="scroll-mt-[6.5rem] lg:scroll-mt-[9rem]">
+        <LeadershipSection
+          label="LEADERSHIP"
+          title="Meet our leadership"
+          description="Experienced advisors working hands-on with growing businesses and enterprise teams across Nairobi and East Africa."
+        />
+      </div>
+
+      <div id="statement" data-section="statement" className="scroll-mt-[6.5rem] lg:scroll-mt-[9rem]">
         <CtaParticleDust
-          title="Navigate regional complexity with executive precision"
+          label="Nairobi-based, East African expertise, Pan-African ambition."
+          title="Let’s discuss your next business move."
           primaryCta={{
             text: "Book Consultation",
             href: "#contact"
@@ -138,55 +146,25 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="testimonial-particle-road-1" data-webild-section="TestimonialParticleRoad" data-webild-section-id="TestimonialParticleRoad-1" data-section="testimonial-particle-road-1">
-        <TestimonialParticleRoad
-          label="Client Voice"
-          quote="Zen Advisory reshaped our market expansion model, accelerating our regional growth by forty percent in twelve months."
-          name="Caleb"
-          role="Managing Director"
-          company="Tech Company"
-          avatarSrc="https://img.b2bpic.net/free-photo/blue-shape-warehouse-nature-worker_1134-1231.jpg"
-        />
-      </div>
-
       <div id="contact" data-webild-section="ContactDarkFormCardTerminal" data-webild-section-id="ContactDarkFormCardTerminal-1" data-section="contact" className="scroll-mt-[6.5rem] lg:scroll-mt-[9rem]">
         <ContactDarkFormCardTerminal
-          label="Initiate Consultation"
-          title="Discuss your expansion or capital strategy"
-          description="Schedule a consultation with our Nairobi advisory team at Delta Corner Towers."
+          label="Get In Touch"
+          title="Let’s discuss your next business move."
+          description="Reach out to our team directly or send an enquiry below to discuss your next growth, people, or technology priority."
+          email="kaniaru@zenadvisory.co.ke"
           itemsTitle="Advisory onboarding"
           items={[
-            "Direct review by a senior advisory partner",
-            "Preliminary strategic alignment call",
-            "Tailored advisory scope and roadmap"
+            "Initial enquiry review",
+            "Discovery conversation with leadership",
+            "Scoped advisory proposal"
           ]}
-          note="Strict confidentiality guaranteed"
           topics={[
-            "Corporate Expansion",
-            "Capital Strategy",
-            "Operational Restructuring",
-            "East Africa Market Entry"
+            "Growth strategy and market entry",
+            "Marketing and communication",
+            "HR consultancy and operational readiness",
+            "Digital and technology transformation"
           ]}
-          submitText="Submit enquiry"
-          labels={{
-            name: "Full name",
-            role: "Role",
-            phone: "Phone number",
-            email: "Corporate email",
-            company: "Organization name",
-            topic: "Advisory area"
-          }}
-          successText="Thank you. Our advisors will respond within one business day."
-          sendingText="Sending..."
-          errorText="Not sent, please try again"
-          placeholders={{
-            name: "",
-            role: "",
-            phone: "",
-            email: "",
-            company: "",
-            topic: ""
-          }}
+          note="All enquiries handled with strict confidentiality"
         />
       </div>
     </>

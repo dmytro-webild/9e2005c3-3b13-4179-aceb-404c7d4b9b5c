@@ -10,6 +10,8 @@ import {
   CreditCard,
   Download,
   FileEdit,
+  FileSpreadsheet,
+  FileText,
   Layers,
   Megaphone,
   Rocket,
@@ -43,11 +45,11 @@ type DashboardWeek = "w1" | "w6" | "w12";
 
 const HERO_DASHBOARD_STATES: Record<
   DashboardWeek,
-  { label: string; revenue: number; pipeline: number; actions: string; bars: number[] }
+  { label: string; revenueBar: number; revenueState: string; pipelineBar: number; pipelineState: string; actions: string; bars: number[] }
 > = {
-  w1: { label: "Week 1", revenue: 28, pipeline: 35, actions: "2 / 5", bars: [34, 46, 38, 55, 62] },
-  w6: { label: "Week 6", revenue: 75, pipeline: 60, actions: "4 / 5", bars: [45, 58, 72, 66, 84] },
-  w12: { label: "Week 12", revenue: 96, pipeline: 88, actions: "5 / 5", bars: [62, 74, 81, 90, 98] },
+  w1: { label: "Week 1", revenueBar: 28, revenueState: "Baseline set", pipelineBar: 35, pipelineState: "Mapped", actions: "2 / 5", bars: [34, 46, 38, 55, 62] },
+  w6: { label: "Week 6", revenueBar: 68, revenueState: "In progress", pipelineBar: 58, pipelineState: "Active", actions: "4 / 5", bars: [45, 58, 72, 66, 84] },
+  w12: { label: "Week 12", revenueBar: 92, revenueState: "Review ready", pipelineBar: 86, pipelineState: "Steady", actions: "5 / 5", bars: [62, 74, 81, 90, 98] },
 };
 
 function ToolkitMiniMockup({ kit }: { kit: ToolkitItem }) {
@@ -76,8 +78,8 @@ function ToolkitMiniMockup({ kit }: { kit: ToolkitItem }) {
         <div className="flex size-9 items-center justify-center rounded-[var(--radius)] border border-accent/35 bg-accent/12 text-accent transition-transform duration-300 group-hover:scale-105">
           <Icon className="h-4 w-4" />
         </div>
-        <span className="rounded-full border border-border/80 bg-background/60 px-2.5 py-0.5 font-mono text-[0.6rem] font-semibold uppercase tracking-wider text-muted-foreground">
-          {kit.badge}
+        <span className="rounded-full border border-border/80 bg-background/60 px-2.5 py-0.5 font-mono text-[0.58rem] font-semibold uppercase tracking-wider text-muted-foreground">
+          Illustrative mock-up
         </span>
       </div>
 
@@ -85,25 +87,20 @@ function ToolkitMiniMockup({ kit }: { kit: ToolkitItem }) {
         {kit.tagline}
       </p>
 
-      {/* Bespoke mini data bars per toolkit */}
+      {/* Exact PDF + Excel format specs per toolkit */}
       <div className="relative mt-4 space-y-2">
-        {kit.metrics.map((metric) => (
-          <div
-            key={metric.label}
-            className="rounded-[calc(var(--radius)*0.75)] border border-border/70 bg-background/55 px-2.5 py-1.5"
-          >
-            <div className="flex items-center justify-between gap-2 font-mono text-[0.6rem] uppercase tracking-[0.12em] text-muted-foreground">
-              <span>{metric.label}</span>
-              <span className="text-foreground/85">{metric.value}%</span>
-            </div>
-            <div className="mt-1 h-1 w-full overflow-hidden rounded-full bg-border/80">
-              <div
-                className="h-full rounded-full bg-accent/80 transition-all duration-500 group-hover:bg-accent"
-                style={{ width: `${metric.value}%` }}
-              />
-            </div>
-          </div>
-        ))}
+        <div className="flex items-center gap-2.5 rounded-[calc(var(--radius)*0.75)] border border-border/70 bg-background/55 px-3 py-2">
+          <FileText className="h-3.5 w-3.5 shrink-0 text-accent" />
+          <span className="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.1em] text-foreground/90">
+            {kit.pdfSpec}
+          </span>
+        </div>
+        <div className="flex items-center gap-2.5 rounded-[calc(var(--radius)*0.75)] border border-border/70 bg-background/55 px-3 py-2">
+          <FileSpreadsheet className="h-3.5 w-3.5 shrink-0 text-accent" />
+          <span className="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.1em] text-foreground/90">
+            {kit.excelSpec}
+          </span>
+        </div>
       </div>
     </div>
   );
@@ -317,12 +314,12 @@ export default function BusinessLabPage() {
                     <div>
                       <div className="mb-1 flex justify-between text-xs">
                         <span className="text-muted-foreground">Revenue goal</span>
-                        <span className="font-mono font-semibold text-foreground">{dash.revenue}%</span>
+                        <span className="font-mono text-[0.7rem] font-semibold text-foreground">{dash.revenueState}</span>
                       </div>
                       <div className="h-2 w-full overflow-hidden rounded-full bg-border/80">
                         <motion.div
                           className="h-full rounded-full bg-accent"
-                          animate={{ width: `${dash.revenue}%` }}
+                          animate={{ width: `${dash.revenueBar}%` }}
                           transition={{ duration: reduce ? 0 : 0.55, ease: EXPO_OUT }}
                         />
                       </div>
@@ -331,12 +328,12 @@ export default function BusinessLabPage() {
                     <div>
                       <div className="mb-1 flex justify-between text-xs">
                         <span className="text-muted-foreground">Sales pipeline</span>
-                        <span className="font-mono font-semibold text-foreground">{dash.pipeline}%</span>
+                        <span className="font-mono text-[0.7rem] font-semibold text-foreground">{dash.pipelineState}</span>
                       </div>
                       <div className="h-2 w-full overflow-hidden rounded-full bg-border/80">
                         <motion.div
                           className="h-full rounded-full bg-accent/70"
-                          animate={{ width: `${dash.pipeline}%` }}
+                          animate={{ width: `${dash.pipelineBar}%` }}
                           transition={{ duration: reduce ? 0 : 0.55, delay: 0.06, ease: EXPO_OUT }}
                         />
                       </div>
@@ -351,7 +348,7 @@ export default function BusinessLabPage() {
                   </div>
 
                   <p className="mt-3 text-[0.65rem] text-muted-foreground">
-                    Illustrative example · editable tools ({dash.label})
+                    Illustrative mock-up · editable preview ({dash.label})
                   </p>
                 </div>
               </motion.div>
@@ -362,16 +359,16 @@ export default function BusinessLabPage() {
         {/* Prototype notice bar + 4 value pillars */}
         <div className="border-y border-border/80 bg-accent/10">
           <div className="mx-auto w-[var(--container)] py-2.5 text-center font-mono text-[0.6875rem] uppercase tracking-wider text-accent">
-            Review prototype · Proposed prices · No live payments or customer data collection
+            Review prototype · Proposed prices · Demo checkout only (Payhip links ready when live)
           </div>
         </div>
         <div className="border-b border-border/70 bg-card/45">
           <div className="mx-auto grid w-[var(--container)] grid-cols-2 gap-4 py-5 lg:grid-cols-4">
             {[
-              { icon: Award, label: "Expert-led resources" },
-              { icon: FileEdit, label: "Editable templates" },
-              { icon: Download, label: "Instant digital delivery" },
-              { icon: CreditCard, label: "One-time purchase" },
+              { icon: Award, label: "Expert-built PDF & Excel pairs" },
+              { icon: FileEdit, label: "Editable Excel workbooks" },
+              { icon: Download, label: "ZIP bundle with Start Here guide" },
+              { icon: CreditCard, label: "One-time purchase · KSh 1,500 each" },
             ].map((item) => {
               const Icon = item.icon;
               return (
@@ -429,6 +426,9 @@ export default function BusinessLabPage() {
                     <h3 className="mt-2 text-[1.55rem] leading-[1.15] tracking-[-0.015em] text-foreground transition-colors group-hover:text-accent [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]">
                       {kit.title}
                     </h3>
+                    <p className="mt-1.5 font-mono text-[0.6875rem] text-foreground/80">
+                      {kit.formatSpec}
+                    </p>
                     <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                       {kit.description}
                     </p>
@@ -556,7 +556,7 @@ export default function BusinessLabPage() {
                   num: "02",
                   icon: CreditCard,
                   title: "Purchase once",
-                  desc: "In the proposed live shop, pay securely via mobile money or card. No recurring subscription.",
+                  desc: "Demo checkout only in this review prototype. When live, each kit and the bundle link to external Payhip checkout for a one-time purchase.",
                 },
                 {
                   num: "03",

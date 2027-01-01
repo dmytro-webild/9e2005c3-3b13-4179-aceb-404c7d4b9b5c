@@ -35,7 +35,7 @@ export default function Layout() {
             href: "/#contact"
           }}
           secondaryButton={{
-            text: "Client Portal",
+            text: "Contact Us",
             href: "/#contact"
           }}
         />
@@ -46,7 +46,8 @@ export default function Layout() {
       <footer data-webild-section="Footer" data-section="footer" className="print:hidden">
         <FooterNotchReveal
           brand="Zen Advisory"
-          note="Strategic, financial, and operational advisory services for enterprise growth in Nairobi and across East Africa."
+          note="Nairobi-based, East African expertise, Pan-African ambition."
+          email="kaniaru@zenadvisory.co.ke"
           columns={[
             {
               title: "Zen Advisory",
@@ -73,15 +74,19 @@ export default function Layout() {
               title: "Services",
               links: [
                 {
-                  text: "Corporate Strategy",
+                  text: "Growth strategy and market entry",
                   href: "/#platform"
                 },
                 {
-                  text: "Financial Advisory",
+                  text: "Marketing and communication",
                   href: "/#platform"
                 },
                 {
-                  text: "Operational Excellence",
+                  text: "HR consultancy and operational readiness",
+                  href: "/#platform"
+                },
+                {
+                  text: "Digital and technology transformation",
                   href: "/#platform"
                 }
               ]
