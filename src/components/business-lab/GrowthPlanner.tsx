@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import TerminalTitleSweep from "@/components/kit/TerminalTitleSweep";
 import {
+  BUSINESS_LAB_FULL_SHOP_ENABLED,
   DEFAULT_PLANNER_STATE,
   formatKsh,
   type ActionStatus,
@@ -39,6 +40,13 @@ const NEXT_STATUS: Record<ActionStatus, ActionStatus> = {
 };
 
 export default function GrowthPlanner() {
+  if (!BUSINESS_LAB_FULL_SHOP_ENABLED) {
+    return null;
+  }
+  return <GrowthPlannerContent />;
+}
+
+function GrowthPlannerContent() {
   const reduce = useReducedMotion();
   const [tab, setTab] = useState<PlannerTab>("direction");
   const [planner, setPlanner] = useState<PlannerState>(() => ({

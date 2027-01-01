@@ -24,6 +24,7 @@ import ReadinessAssessment from "@/components/business-lab/ReadinessAssessment";
 import GrowthPlanner from "@/components/business-lab/GrowthPlanner";
 import ToolkitPreviewModal from "@/components/business-lab/ToolkitPreviewModal";
 import {
+  BUSINESS_LAB_FULL_SHOP_ENABLED,
   BUNDLE_INFO,
   TOOLKITS,
   ZEN_LOGO_URL,
@@ -113,12 +114,124 @@ export default function BusinessLabPage() {
 
   const dash = HERO_DASHBOARD_STATES[heroWeek];
 
+  const openModal = (selection: ToolkitItem | "bundle") => {
+    if (!BUSINESS_LAB_FULL_SHOP_ENABLED) return;
+    setModalSelection(selection);
+  };
+
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
     }
   };
+
+  if (!BUSINESS_LAB_FULL_SHOP_ENABLED) {
+    return (
+      <div className="relative bg-background text-foreground">
+        {/* Subtle ambient top radial glow matching Zen's gold palette */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[36rem] [background:radial-gradient(ellipse_60%_45%_at_50%_15%,color-mix(in_srgb,var(--accent)_11%,transparent),transparent_72%)] print:hidden"
+        />
+
+        {/* Compact Launch Hero */}
+        <div id="lab-hero" data-section="lab-hero" className="print:hidden">
+          <section
+            aria-label="Zen Business Lab Readiness Assessment"
+            className="relative z-[1] pt-[6.75rem] pb-[clamp(1.5rem,2.5vw,2rem)] lg:pt-[9.5rem]"
+          >
+            <div className="mx-auto w-[var(--container)]">
+              <div className="max-w-[56rem]">
+                <motion.div
+                  initial={reduce ? false : { opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, ease: EXPO_OUT }}
+                  className="mb-3 flex items-center gap-2.5"
+                >
+                  <span aria-hidden="true" className="size-2 shrink-0 bg-accent" />
+                  <span className="font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-accent">
+                    Zen Business Lab
+                  </span>
+                </motion.div>
+
+                <motion.h1
+                  initial={reduce ? false : { opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.75, ease: EXPO_OUT, delay: 0.06 }}
+                  className="text-balance text-[length:var(--text-h1)] leading-[1.02] tracking-[-0.03em] text-deep-foreground [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]"
+                >
+                  Where should your business focus in 2027?
+                </motion.h1>
+
+                <motion.p
+                  initial={reduce ? false : { opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.7, ease: EXPO_OUT, delay: 0.14 }}
+                  className="mt-3 max-w-[40rem] text-pretty text-[length:var(--text-body)] leading-[1.5] text-muted-foreground"
+                >
+                  Take our free five-question readiness assessment to uncover your score, priority focus area, and one practical starting action. Relevant toolkits are coming soon.
+                </motion.p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        {/* Immediate Free Five-Question Readiness Assessment */}
+        <div
+          id="lab-assessment"
+          data-section="lab-assessment"
+          className="scroll-mt-[6.5rem] border-t border-border/60 bg-card/20 lg:scroll-mt-[9rem]"
+        >
+          <ReadinessAssessment assessmentOnly />
+        </div>
+
+        {/* Compact Advisory Bridge CTA */}
+        <div
+          id="lab-cta"
+          data-section="lab-cta"
+          className="scroll-mt-[6.5rem] border-t border-border/60 lg:scroll-mt-[9rem] print:hidden"
+        >
+          <section
+            aria-label="Zen Advisory Services"
+            className="relative py-[clamp(3rem,5vw,4.5rem)] text-foreground"
+          >
+            <div className="mx-auto w-[var(--container)]">
+              <div className="relative overflow-hidden rounded-[var(--radius-card)] border border-accent/35 bg-[linear-gradient(135deg,var(--deep)_0%,var(--secondary)_100%)] p-[clamp(1.75rem,3.5vw,3rem)] shadow-[0_24px_70px_-20px_rgba(0,0,0,0.75)]">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-12 bottom-0 h-56 w-56 rounded-full bg-accent/12 blur-3xl"
+                />
+                <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+                  <div className="max-w-[36rem]">
+                    <p className="font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-accent">
+                      Advisory Support
+                    </p>
+                    <h2 className="mt-2.5 text-balance text-[length:var(--text-h2)] leading-[1.06] tracking-[-0.03em] text-deep-foreground [font-family:var(--font-heading)]">
+                      Let’s discuss your next business move.
+                    </h2>
+                    <p className="mt-3 text-[length:var(--text-body)] leading-relaxed text-muted-foreground">
+                      For tailored strategy, implementation and ongoing advisory, our team supports growing businesses and enterprise teams across East Africa.
+                    </p>
+                  </div>
+
+                  <Link
+                    to="/#contact"
+                    className="btn-primary min-h-[3.25rem] w-full shrink-0 px-8 lg:w-auto"
+                  >
+                    <p className="btn-label inline-flex items-center gap-2">
+                      Contact Zen Advisory
+                      <ArrowRight className="h-4 w-4" />
+                    </p>
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="relative bg-background text-foreground">
@@ -444,7 +557,7 @@ export default function BusinessLabPage() {
                       </div>
                       <button
                         type="button"
-                        onClick={() => setModalSelection(kit)}
+                        onClick={() => openModal(kit)}
                         className="btn-secondary min-h-[2.875rem] w-full border border-border bg-deep transition-colors hover:border-accent/60"
                       >
                         <p className="btn-label">Preview toolkit</p>
@@ -502,7 +615,7 @@ export default function BusinessLabPage() {
                   </div>
                   <button
                     type="button"
-                    onClick={() => setModalSelection("bundle")}
+                    onClick={() => openModal("bundle")}
                     className="btn-primary min-h-[3.25rem] px-7"
                   >
                     <p className="btn-label">Preview bundle</p>
@@ -517,7 +630,8 @@ export default function BusinessLabPage() {
       {/* 3. FREE READINESS ASSESSMENT */}
       <div id="lab-assessment" data-section="lab-assessment" className="scroll-mt-[6.5rem] border-t border-border/60 bg-card/25 lg:scroll-mt-[9rem] print:hidden">
         <ReadinessAssessment
-          onPreviewToolkit={(selection) => setModalSelection(selection)}
+          assessmentOnly={false}
+          onPreviewToolkit={(selection) => openModal(selection)}
           onJumpToPlanner={() => scrollToSection("lab-planner")}
         />
       </div>

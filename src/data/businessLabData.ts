@@ -1,3 +1,10 @@
+/**
+ * Launch setting for /business-lab.
+ * Set to `false` for public assessment-only launch mode.
+ * Flip to `true` later to re-activate the full toolkit catalogue, planner, bundle and checkout experience.
+ */
+export const BUSINESS_LAB_FULL_SHOP_ENABLED = false;
+
 export type PillarId = "growth" | "marketing" | "people" | "digital";
 
 export type AssessmentAreaId =
@@ -320,6 +327,7 @@ export type AssessmentAreaMeta = {
   label: string;
   recommendedKitId: PillarId;
   recommendationNote: string;
+  startingAction: string;
 };
 
 export const ASSESSMENT_AREAS: AssessmentAreaMeta[] = [
@@ -329,6 +337,8 @@ export const ASSESSMENT_AREAS: AssessmentAreaMeta[] = [
     recommendedKitId: "growth",
     recommendationNote:
       "Start with the 90-Day Business Growth Planner to lock in one focused priority, translate it into monthly milestones and keep a weekly review rhythm.",
+    startingAction:
+      "Write down one measurable 90-day growth priority, define the customer segment it serves, and set a weekly 30-minute check-in to review progress against it.",
   },
   {
     id: "marketing",
@@ -336,6 +346,8 @@ export const ASSESSMENT_AREAS: AssessmentAreaMeta[] = [
     recommendedKitId: "marketing",
     recommendationNote:
       "Start with the Marketing & Communication Kit to define your ideal buyer, sharpen your offer messaging and focus on channels that bring consistent enquiries.",
+    startingAction:
+      "List your top three customer questions, rewrite your core offer in plain outcome-focused language, and commit to one repeatable weekly outreach or content channel.",
   },
   {
     id: "people",
@@ -343,6 +355,8 @@ export const ASSESSMENT_AREAS: AssessmentAreaMeta[] = [
     recommendedKitId: "people",
     recommendationNote:
       "Start with the People & Operations Kit to clarify role scorecards, onboarding steps and repeatable operating routines beyond the founder.",
+    startingAction:
+      "Pick the one recurring workflow that still depends most on you, draft a simple step-by-step handover checklist for it, and assign one clear owner.",
   },
   {
     id: "finance",
@@ -350,6 +364,8 @@ export const ASSESSMENT_AREAS: AssessmentAreaMeta[] = [
     recommendedKitId: "growth",
     recommendationNote:
       "Start with the 90-Day Business Growth Planner to build realistic revenue targets, deal-value math and monthly planning habits. For deeper financial work, reach out for tailored Zen Advisory support.",
+    startingAction:
+      "Set a clear monthly revenue target alongside your top five recurring costs, and book a 30-minute end-of-month review to compare actual figures against plan.",
   },
   {
     id: "digital",
@@ -357,6 +373,8 @@ export const ASSESSMENT_AREAS: AssessmentAreaMeta[] = [
     recommendedKitId: "digital",
     recommendationNote:
       "Start with the Digital Readiness Kit to audit current workflows and select practical, secure tools your team will actually adopt.",
+    startingAction:
+      "List every spreadsheet, chat thread, and software tool your team uses this week, flag the single biggest manual bottleneck, and standardize how that record is kept.",
   },
 ];
 
