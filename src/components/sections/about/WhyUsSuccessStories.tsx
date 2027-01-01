@@ -2,7 +2,7 @@ import { useState, useRef } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { Building2, Stethoscope, Cpu, Globe, CheckCircle2, MapPin } from "lucide-react";
+import { Building2, Stethoscope, Cpu, Radio, CheckCircle2, MapPin } from "lucide-react";
 import TerminalTitleSweep from "@/components/kit/TerminalTitleSweep";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
@@ -25,91 +25,91 @@ const SUCCESS_STORIES: SuccessStory[] = [
   {
     id: "kenya-hospitality",
     region: "Kenya",
-    sector: "Hospitality & HR",
-    badge: "KENYA · HOSPITALITY · HR & OPENING READINESS",
+    sector: "Hospitality",
+    badge: "KENYA · HOSPITALITY",
     title: "Getting a restaurant and lounge ready for opening",
-    subtitle: "150-capacity venue · 45-person team onboarded · 10-week pre-opening programme",
+    subtitle: "150-capacity venue · 45-person team · 10-week programme",
     challenge:
-      "A 150-capacity venue in Kenya needed to recruit, onboard, and train a 45-person team while establishing operational systems.",
+      "A 150-capacity restaurant and lounge needed to hire, onboard, and train a 45-person team while setting up core operating systems before opening.",
     solution:
-      "Zen designed a 10-week pre-opening programme covering leadership hiring, department orientation, and standards training. We oversaw ERP, CRM, and HR system setup, onboarded key consultants, and defined core HR policies.",
+      "Zen delivered a 10-week hiring, onboarding, and training programme alongside ERP, CRM, and HRM setup to prepare both team and systems for day one.",
     outcome:
-      "The venue launched successfully with a trained team, integrated operating systems, and a clear roadmap for scaling operations.",
+      "The venue opened with its team trained and core operating systems ready.",
     icon: Building2,
     metrics: [
-      { label: "Programme Duration", value: "10 Weeks" },
-      { label: "Team Onboarded", value: "45 Staff" },
-      { label: "Opening Readiness", value: "100%" }
+      { label: "Venue Capacity", value: "150" },
+      { label: "Team Hired", value: "45 Staff" },
+      { label: "Programme", value: "10 Weeks" }
     ]
   },
   {
     id: "nigeria-erp",
     region: "Nigeria to Kenya",
     sector: "ERP Software",
-    badge: "NIGERIA TO KENYA · ERP SOFTWARE",
+    badge: "NIGERIA TO KENYA · ERP",
     title: "Launching a Nigerian ERP business in Kenya",
-    subtitle: "Cross-border expansion · Local marketing management · Go-to-market execution",
+    subtitle: "Market entry · Local marketing · Market launch",
     challenge:
-      "A Nigerian enterprise software provider required local marketing strategy and stakeholder engagement to launch operations in Kenya.",
+      "A Nigerian ERP software business expanding into Kenya needed local marketing support and structured coordination to introduce its offering to the market.",
     solution:
-      "Zen managed the go-to-market launch and marketing execution in Kenya. Our team localized brand positioning, coordinated strategic outreach, and established local operational partnerships.",
+      "Zen led local marketing planning and execution in Kenya to support awareness, positioning, and launch activities.",
     outcome:
-      "The market launch succeeded seamlessly, establishing immediate brand presence and client acquisition in Kenya.",
+      "Delivered a successful market launch for the ERP business in Kenya.",
     icon: Cpu,
     metrics: [
-      { label: "Expansion Route", value: "Nigeria → Kenya" },
-      { label: "Strategy & GTM", value: "End-to-End" },
-      { label: "Market Launch", value: "Successful" }
+      { label: "Market Route", value: "NG → KE" },
+      { label: "Focus Area", value: "Local Marketing" },
+      { label: "Milestone", value: "Market Launch" }
     ]
   },
   {
     id: "kenya-healthcare",
     region: "Kenya",
     sector: "Healthcare",
-    badge: "KENYA · HEALTHCARE · SYSTEMS AUDIT",
+    badge: "KENYA · HEALTHCARE",
     title: "Preparing a hospital group for a systems upgrade",
-    subtitle: "Multi-branch hospital group · IT infrastructure audit · Capital readiness",
+    subtitle: "Systems audit · Upgrade priorities · Partner tendering",
     challenge:
-      "With capital funding expected, a multi-branch Kenyan hospital group needed to identify which legacy systems required upgrading.",
+      "Ahead of anticipated funding, a hospital group needed clarity on which legacy systems to prioritise for upgrade and how to select the right technology partners.",
     solution:
-      "Zen conducted a comprehensive audit across all hospital branches, mapping system bottlenecks, data integration gaps, and prioritizing high-impact infrastructure upgrade pathways.",
+      "Zen carried out a hospital group systems audit, defined upgrade priorities, documented partner requirements, and structured the tendering process.",
     outcome:
-      "Delivered a turnkey technical roadmap and optimization strategy, enabling confident capital deployment and system rollout.",
+      "Equipped leadership with clear upgrade priorities, partner requirements, and a structured tendering process.",
     icon: Stethoscope,
     metrics: [
-      { label: "Audit Scope", value: "Multi-Branch" },
-      { label: "Infrastructure", value: "Legacy IT Audit" },
-      { label: "Investment Status", value: "Funding Ready" }
+      { label: "Scope", value: "Systems Audit" },
+      { label: "Roadmap", value: "Upgrade Priorities" },
+      { label: "Procurement", value: "Tendering" }
     ]
   },
   {
-    id: "somalia-advisory",
+    id: "somalia-ict",
     region: "Somalia",
-    sector: "Financial & Operational Advisory",
-    badge: "SOMALIA · STRATEGIC & FINANCIAL ADVISORY",
-    title: "Strategic expansion & institutional advisory in Somalia",
-    subtitle: "Horn of Africa market entry · Financial governance · Compliance framework",
+    sector: "ICT",
+    badge: "SOMALIA · ICT",
+    title: "Supporting a consumer-to-B2B ICT transition",
+    subtitle: "Consumer-to-B2B · Marketing upskilling · Launch execution",
     challenge:
-      "A regional enterprise required robust financial governance, regulatory compliance, and operational structures for expansion into Somalia.",
+      "An ICT provider moving from a consumer focus into B2B needed to build its marketing team's capability and prepare for its B2B launch.",
     solution:
-      "Zen structured comprehensive financial management controls, regulatory compliance frameworks, and operational readiness protocols tailored specifically for the Somali market context.",
+      "Zen supported the consumer-to-B2B transition through marketing team upskilling and hands-on launch execution.",
     outcome:
-      "Secured institutional financial stability, ensured full regulatory compliance, and built a resilient operational presence.",
-    icon: Globe,
+      "Strengthened the marketing team's B2B readiness and executed the transition launch.",
+    icon: Radio,
     metrics: [
-      { label: "Regional Coverage", value: "Somalia" },
-      { label: "Governance Model", value: "Financial Controls" },
-      { label: "Operational Setup", value: "Turnkey" }
+      { label: "Transition", value: "B2C → B2B" },
+      { label: "Capability", value: "Team Upskilling" },
+      { label: "Delivery", value: "Launch Execution" }
     ]
   }
 ];
 
 const SECTOR_TAGS = [
-  "Financial Services",
-  "Banking & Capital",
-  "Private Equity",
-  "Ventures",
-  "Hospitality & Healthcare"
+  "Hospitality",
+  "Enterprise Software",
+  "Healthcare",
+  "ICT & Telecoms",
+  "Growth-Stage Teams"
 ];
 
 type WhyUsSuccessStoriesProps = {
@@ -120,9 +120,9 @@ type WhyUsSuccessStoriesProps = {
 };
 
 export default function WhyUsSuccessStories({
-  label = "WHY US · CLIENT SUCCESS STORIES",
+  label = "CASE STUDIES · CLIENT WORK",
   title = "How We've Helped Clients Across East Africa",
-  description = "Proven strategic, financial, and operational advisory for enterprises navigating Kenya, Nigeria, Somalia, and key sectors like healthcare and hospitality.",
+  description = "Practical growth, marketing, people operations, and digital transformation advisory across Kenya, Nigeria, and Somalia.",
   className
 }: WhyUsSuccessStoriesProps) {
   const [activeFilter, setActiveFilter] = useState<string>("all");
@@ -142,7 +142,7 @@ export default function WhyUsSuccessStories({
   return (
     <section
       ref={sectionRef}
-      aria-label="Why Us - Client Success Stories"
+      aria-label="Case Studies - Client Work"
       className={cn("relative bg-background py-[var(--section-space)] text-foreground", className)}
     >
       <div className="mx-auto w-[var(--container)]">
@@ -172,13 +172,15 @@ export default function WhyUsSuccessStories({
               { id: "kenya", label: "Kenya" },
               { id: "nigeria", label: "Nigeria" },
               { id: "somalia", label: "Somalia" },
+              { id: "hospitality", label: "Hospitality" },
               { id: "healthcare", label: "Healthcare" },
-              { id: "hospitality", label: "Hospitality" }
+              { id: "ict", label: "ICT" }
             ].map((tab) => {
               const isActive = activeFilter === tab.id;
               return (
                 <button
                   key={tab.id}
+                  type="button"
                   onClick={() => setActiveFilter(tab.id)}
                   aria-pressed={isActive}
                   className={cn(
@@ -240,7 +242,7 @@ export default function WhyUsSuccessStories({
                   </div>
                 </div>
 
-                {/* Outcome & Key Metrics */}
+                {/* Outcome & Key Summary */}
                 <div className="mt-6 border-t border-border/70 pt-4">
                   <div className="rounded-[calc(var(--radius-card)*0.5)] bg-deep/90 p-4 border border-border/60">
                     <div className="flex items-start gap-2.5 text-xs leading-relaxed text-foreground">
@@ -252,10 +254,10 @@ export default function WhyUsSuccessStories({
                     </div>
                   </div>
 
-                  {/* Metrics Row */}
+                  {/* Scope Row */}
                   <div className="mt-4 grid grid-cols-3 gap-2.5 text-center">
-                    {story.metrics.map((metric, idx) => (
-                      <div key={idx} className="rounded-[var(--radius)] bg-background/50 p-2.5 border border-border/40">
+                    {story.metrics.map((metric) => (
+                      <div key={metric.label} className="rounded-[var(--radius)] bg-background/50 p-2.5 border border-border/40">
                         <div className="font-mono text-xs font-bold text-accent">{metric.value}</div>
                         <div className="font-mono text-[0.625rem] text-muted-foreground uppercase tracking-wider mt-0.5">
                           {metric.label}
@@ -269,15 +271,15 @@ export default function WhyUsSuccessStories({
           })}
         </div>
 
-        {/* Institutional Trust Footer / Logos */}
+        {/* Sectors Strip */}
         <div className="mt-[clamp(3rem,6vw,5rem)] border-t border-border/70 pt-8 sm:pt-10">
           <p className="text-center font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-muted-foreground">
-            Trusted by leading financial, corporate & healthcare institutions across East Africa
+            Supporting growing businesses and enterprise teams across key sectors
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:gap-6">
-            {SECTOR_TAGS.map((sector, idx) => (
+            {SECTOR_TAGS.map((sector) => (
               <div
-                key={idx}
+                key={sector}
                 className="group flex items-center gap-2 rounded-full border border-border/60 bg-card/60 px-4 py-2 transition-all duration-300 hover:border-accent/50 hover:bg-card"
               >
                 <span className="font-mono text-xs font-semibold text-foreground group-hover:text-accent transition-colors duration-300">

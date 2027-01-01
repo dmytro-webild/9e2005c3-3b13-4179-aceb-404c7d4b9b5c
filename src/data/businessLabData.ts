@@ -16,9 +16,14 @@ export type ToolkitItem = {
   price: number;
   priceLabel: string;
   badge: string;
+  formatSpec: string;
+  pdfSpec: string;
+  excelSpec: string;
   idealFor: string;
   outcome: string;
   deliverables: string[];
+  /** Optional external Payhip checkout link. Leave unset while in demo mode. */
+  payhipUrl?: string;
   previewTabs: {
     id: string;
     label: string;
@@ -26,7 +31,6 @@ export type ToolkitItem = {
     summary: string;
     items: { label: string; detail: string; status?: string }[];
   }[];
-  metrics: { label: string; value: number }[];
 };
 
 export const ZEN_LOGO_URL =
@@ -39,29 +43,31 @@ export const TOOLKITS: ToolkitItem[] = [
     tagline: "Plan. Act. Grow.",
     title: "90-Day Business Growth Planner",
     description:
-      "Turn one clear business priority into a structured 90-day execution plan with monthly financial targets, sales math and weekly review checkpoints.",
+      "Turn one clear business priority into a structured 90-day execution plan with monthly targets, sales calculations and weekly review checkpoints.",
     price: 1500,
     priceLabel: "KSh 1,500",
-    badge: "First Release",
+    badge: "25-page PDF + 7-sheet Excel",
+    formatSpec: "25-page PDF + 7-sheet Excel",
+    pdfSpec: "25-page PDF",
+    excelSpec: "7-sheet Excel",
     idealFor:
       "Founders, SME directors and commercial leads ready to replace vague annual goals with disciplined 90-day execution and measurable revenue targets.",
     outcome:
-      "Walk away with one focused quarterly priority, reverse-engineered sales and margin targets, assigned owners and a weekly accountability rhythm.",
+      "Walk away with one focused quarterly priority, reverse-engineered sales targets, assigned owners and a weekly accountability rhythm.",
     deliverables: [
-      "Editable 90-Day Strategic Focus & Priority Workbook (PDF & doc)",
-      "Monthly Revenue, Lead & Margin Target Calculator (Excel / Sheets)",
-      "Weekly Execution & Accountability Scorecard with RAG status",
-      "Worked East African SME growth & cash-target example",
-      "End-of-quarter review and next-cycle reset template",
+      "25-page PDF guide covering direction, 90-day focus and weekly review rhythm",
+      "7-sheet Excel workbook with revenue, sales and action-tracking templates",
+      "Worked illustrative small-business planning example",
+      "One-time purchase · instant digital download once live",
     ],
     previewTabs: [
       {
         id: "focus",
         label: "Direction Sheet",
         heading: "One priority. Measurable outcome.",
-        summary: "Strip away distractions and lock in the single move that changes revenue or margin over 90 days.",
+        summary: "Illustrative view: strip away distractions and lock in the single move that matters over 90 days.",
         items: [
-          { label: "North-star objective", detail: "Grow monthly recurring revenue by 38.9%", status: "Active" },
+          { label: "North-star objective", detail: "Increase repeat orders from existing accounts", status: "Active" },
           { label: "Core customer segment", detail: "Repeat B2B accounts in Nairobi metro", status: "Defined" },
           { label: "Review rhythm", detail: "Every Monday, 30-minute leadership check-in", status: "Scheduled" },
         ],
@@ -70,29 +76,24 @@ export const TOOLKITS: ToolkitItem[] = [
         id: "numbers",
         label: "Target Math",
         heading: "Reverse-engineer the sales goal",
-        summary: "Connect your revenue target directly to deal size, conversion rate and weekly pipeline activity.",
+        summary: "Illustrative view: connect your revenue target directly to average sale value, conversion and weekly activity.",
         items: [
-          { label: "Monthly revenue gap", detail: "KSh 70,000 incremental revenue", status: "+38.9%" },
-          { label: "Additional sales needed", detail: "7 deals at KSh 10,000 average value", status: "Tracked" },
-          { label: "Weekly lead cadence", detail: "29 qualified conversations per week", status: "Goal" },
+          { label: "Monthly revenue gap", detail: "Example gap entered in the Excel calculator", status: "Formula" },
+          { label: "Additional sales needed", detail: "Gap divided by average sale value", status: "Auto" },
+          { label: "Weekly lead cadence", detail: "Derived from target sales and conversion input", status: "Goal" },
         ],
       },
       {
         id: "review",
         label: "Weekly Review",
         heading: "Keep momentum every Friday",
-        summary: "Simple RAG status tracker to spot bottlenecks early and reassign owners before weeks slip.",
+        summary: "Illustrative view: simple status tracker to spot bottlenecks early and reassign owners before weeks slip.",
         items: [
-          { label: "Pipeline check", detail: "Compare actual qualified leads vs target", status: "On track" },
+          { label: "Pipeline check", detail: "Compare actual qualified leads against target", status: "On track" },
           { label: "Bottleneck log", detail: "Flag stalled proposals over 14 days old", status: "Watch" },
           { label: "Next week top 3", detail: "Assign owner, action and exact Friday deadline", status: "Ready" },
         ],
       },
-    ],
-    metrics: [
-      { label: "Clarity", value: 92 },
-      { label: "Execution", value: 84 },
-      { label: "Review", value: 78 },
     ],
   },
   {
@@ -104,38 +105,40 @@ export const TOOLKITS: ToolkitItem[] = [
       "Define your highest-value customer, sharpen your core message and build a focused channel plan that turns attention into qualified enquiries.",
     price: 1500,
     priceLabel: "KSh 1,500",
-    badge: "Core Kit",
+    badge: "13-page PDF + 6-sheet Excel",
+    formatSpec: "13-page PDF + 6-sheet Excel",
+    pdfSpec: "13-page PDF",
+    excelSpec: "6-sheet Excel",
     idealFor:
-      "Growing businesses relying heavily on ad-hoc referrals or running inconsistent campaigns without clear messaging or conversion tracking.",
+      "Growing businesses relying heavily on ad-hoc referrals or running inconsistent campaigns without clear messaging or tracking.",
     outcome:
-      "Leave with a sharp customer profile, consistent value proposition, repeatable 30-day outreach schedule and simple ROI tracker.",
+      "Leave with a sharp customer profile, consistent value proposition, repeatable channel schedule and campaign tracking workbook.",
     deliverables: [
-      "Ideal Customer & Buyer Decision Canvas (editable worksheet)",
-      "Core Messaging, Positioning & Offer One-Pager",
-      "30-Day Channel & Content Calendar Template",
-      "Campaign Budget, Lead Source & Conversion Tracker (Excel / Sheets)",
-      "Sales Pitch, Referral & WhatsApp Follow-Up Script Pack",
+      "13-page PDF guide covering buyer focus, messaging and channel planning",
+      "6-sheet Excel workbook for content scheduling and lead-source tracking",
+      "Illustrative positioning and campaign planning examples",
+      "One-time purchase · instant digital download once live",
     ],
     previewTabs: [
       {
         id: "audience",
         label: "Customer Canvas",
         heading: "Know who buys and why they choose you",
-        summary: "Replace broad guesswork with crisp buyer triggers, objections and decision criteria.",
+        summary: "Illustrative view: replace broad guesswork with clear buyer triggers, objections and decision criteria.",
         items: [
-          { label: "Primary buyer", detail: "Operations manager or founder (10–60 staff)", status: "Core" },
-          { label: "Urgent pain point", detail: "Unpredictable leads and missed sales targets", status: "High" },
-          { label: "Proof that converts", detail: "Local case outcomes and transparent pricing", status: "Ready" },
+          { label: "Primary buyer", detail: "Operations manager or founder", status: "Core" },
+          { label: "Urgent pain point", detail: "Unpredictable leads and uneven sales pipeline", status: "High" },
+          { label: "Proof that converts", detail: "Relevant client outcomes and clear scope", status: "Ready" },
         ],
       },
       {
         id: "message",
         label: "Messaging Guide",
-        heading: "Say what matters in ten seconds",
-        summary: "Consistent headlines, elevator pitches and offer framing across web, deck and social channels.",
+        heading: "Say what matters clearly",
+        summary: "Illustrative view: consistent headlines, offer framing and calls to action across channels.",
         items: [
           { label: "Value statement", detail: "Outcome-first promise without jargon", status: "Drafted" },
-          { label: "Objection handling", detail: "Three calm answers to price & timing pushback", status: "Tested" },
+          { label: "Objection prompts", detail: "Clear responses to price and timing questions", status: "Mapped" },
           { label: "Call to action", detail: "One low-friction next step per campaign", status: "Live" },
         ],
       },
@@ -143,18 +146,13 @@ export const TOOLKITS: ToolkitItem[] = [
         id: "channels",
         label: "Channel Mix",
         heading: "Back channels that earn their keep",
-        summary: "Focus limited time and budget on the two or three channels actually producing qualified enquiries.",
+        summary: "Illustrative view: focus limited time and budget on the channels bringing qualified enquiries.",
         items: [
-          { label: "Direct referrals", detail: "Structured monthly partner check-in sequence", status: "60% share" },
-          { label: "LinkedIn & search", detail: "Twice-weekly proof posts + clear service page", status: "25% share" },
-          { label: "Email / WhatsApp", detail: "Warm reactivation campaign for past buyers", status: "15% share" },
+          { label: "Direct referrals", detail: "Structured monthly partner check-in sequence", status: "Primary" },
+          { label: "LinkedIn & search", detail: "Regular updates paired with a clear service page", status: "Active" },
+          { label: "Email / direct outreach", detail: "Warm reactivation sequence for past buyers", status: "Planned" },
         ],
       },
-    ],
-    metrics: [
-      { label: "Reach", value: 86 },
-      { label: "Clarity", value: 90 },
-      { label: "ROI", value: 74 },
     ],
   },
   {
@@ -166,37 +164,39 @@ export const TOOLKITS: ToolkitItem[] = [
       "Bring clarity to hiring, onboarding, role ownership and repeatable delivery routines so daily operations scale smoothly beyond the founder.",
     price: 1500,
     priceLabel: "KSh 1,500",
-    badge: "Core Kit",
+    badge: "12-page PDF + 10-sheet Excel",
+    formatSpec: "12-page PDF + 10-sheet Excel",
+    pdfSpec: "12-page PDF",
+    excelSpec: "10-sheet Excel",
     idealFor:
       "Founders and managers stepping back from daily firefighting who need dependable team ownership, faster onboarding and consistent delivery.",
     outcome:
-      "Establish outcome-driven role scorecards, a structured 30-60-90 day onboarding plan and documented SOPs for core workflows.",
+      "Establish outcome-driven role scorecards, a structured onboarding plan and repeatable routines for core workflows.",
     deliverables: [
-      "Role Scorecard & Decision-Rights Matrix Template",
-      "Structured Hiring & Candidate Interview Guide",
-      "30-60-90 Day New Hire Onboarding Checklist",
-      "Core Operations & Client Handover SOP Starter Library",
-      "Weekly Team Operations Pulse & KPI Review Agenda",
+      "12-page PDF guide covering hiring, role clarity and onboarding",
+      "10-sheet Excel workbook for role tracking, onboarding checklists and team routines",
+      "Illustrative operations handover and review structures",
+      "One-time purchase · instant digital download once live",
     ],
     previewTabs: [
       {
         id: "roles",
         label: "Role Scorecards",
         heading: "Every seat has clear ownership",
-        summary: "Eliminate blurred responsibilities with outcome-driven role cards and decision boundaries.",
+        summary: "Illustrative view: reduce blurred responsibilities with outcome-driven role cards and decision boundaries.",
         items: [
-          { label: "Accountabilities", detail: "Top 3 recurring results owned by the role", status: "Clear" },
-          { label: "Success metrics", detail: "Two weekly numbers reviewed in team pulse", status: "Measured" },
+          { label: "Accountabilities", detail: "Key recurring results owned by the role", status: "Clear" },
+          { label: "Success measures", detail: "Core numbers reviewed in the team pulse", status: "Tracked" },
           { label: "Escalation rule", detail: "What can be decided independently vs escalated", status: "Mapped" },
         ],
       },
       {
         id: "onboarding",
         label: "Onboarding",
-        heading: "Ramp new hires in weeks, not months",
-        summary: "Day-one essentials, systems access, shadowing plan and 30/60/90-day check-in prompts.",
+        heading: "Ramp new hires cleanly",
+        summary: "Illustrative view: day-one essentials, systems access, shadowing plan and check-in milestones.",
         items: [
-          { label: "Week 1 essentials", detail: "Tools, policies, culture brief & buddy pairing", status: "Checklist" },
+          { label: "Week 1 essentials", detail: "Tools, policies, culture brief and buddy pairing", status: "Checklist" },
           { label: "Day 30 milestone", detail: "First independent deliverable reviewed", status: "Milestone" },
           { label: "Day 90 review", detail: "Confirm fit, growth goals and KPI ownership", status: "Review" },
         ],
@@ -205,18 +205,13 @@ export const TOOLKITS: ToolkitItem[] = [
         id: "routines",
         label: "SOP Routines",
         heading: "Document once, deliver consistently",
-        summary: "Turn repeatable delivery and customer service steps into simple checklists the team follows.",
+        summary: "Illustrative view: turn repeatable delivery and customer service steps into simple checklists.",
         items: [
-          { label: "Client handover SOP", detail: "Sales-to-delivery brief in under 15 minutes", status: "Standard" },
+          { label: "Client handover", detail: "Sales-to-delivery brief checklist", status: "Standard" },
           { label: "Quality checklist", detail: "Pre-delivery sign-off before client handoff", status: "Active" },
           { label: "Weekly ops pulse", detail: "Blockers, capacity check and priority lock", status: "45 min" },
         ],
       },
-    ],
-    metrics: [
-      { label: "Structure", value: 94 },
-      { label: "Speed", value: 80 },
-      { label: "Retention", value: 88 },
     ],
   },
   {
@@ -228,27 +223,29 @@ export const TOOLKITS: ToolkitItem[] = [
       "Audit your current workflows, spot manual bottlenecks and select reliable, right-sized technology that fits your team, budget and security needs.",
     price: 1500,
     priceLabel: "KSh 1,500",
-    badge: "Core Kit",
+    badge: "11-page PDF + 8-sheet Excel",
+    formatSpec: "11-page PDF + 8-sheet Excel",
+    pdfSpec: "11-page PDF",
+    excelSpec: "8-sheet Excel",
     idealFor:
       "Teams juggling disconnected spreadsheets, chat-based approvals or software tools that create duplication instead of saving time.",
     outcome:
-      "Score your current systems honestly, compare vendors with weighted criteria and roll out new tools with strong team adoption.",
+      "Assess your current systems honestly, compare vendors with structured criteria and roll out new tools with strong team adoption.",
     deliverables: [
-      "Business Systems & Technology Maturity Audit Scorecard",
-      "Weighted Tool Selection & Vendor Comparison Matrix",
-      "Data Security, Backup & Access Hygiene Checklist",
-      "Budget-Tiered Tech Stack Roadmap (Starter to Scale)",
-      "Phased Team Adoption, Pilot & Rollout Plan",
+      "11-page PDF guide covering systems audit, selection and rollout",
+      "8-sheet Excel workbook for audit scoring, vendor comparison and adoption tracking",
+      "Illustrative technology hygiene and phased rollout checklists",
+      "One-time purchase · instant digital download once live",
     ],
     previewTabs: [
       {
         id: "audit",
         label: "Systems Audit",
         heading: "Spot friction before buying software",
-        summary: "Rate finance, sales, operations and reporting tools across reliability, integration and cost.",
+        summary: "Illustrative view: review finance, sales, operations and reporting tools across reliability and fit.",
         items: [
-          { label: "Finance & invoicing", detail: "Move from manual sheets to cloud reconciliation", status: "Priority" },
-          { label: "CRM & pipeline", detail: "Centralize leads outside personal chat threads", status: "High ROI" },
+          { label: "Finance & invoicing", detail: "Review manual sheets vs cloud workflows", status: "Priority" },
+          { label: "CRM & pipeline", detail: "Centralize leads outside personal chat threads", status: "Focus" },
           { label: "File governance", detail: "Role-based folders and regular cloud backups", status: "Quick win" },
         ],
       },
@@ -256,56 +253,66 @@ export const TOOLKITS: ToolkitItem[] = [
         id: "vendor",
         label: "Vendor Matrix",
         heading: "Compare tools on fit, not hype",
-        summary: "Weighted criteria covering local payment support, ease of onboarding, reporting and total annual cost.",
+        summary: "Illustrative view: structured criteria covering onboarding, reporting, security and total cost.",
         items: [
-          { label: "Total cost of ownership", detail: "Licenses, setup, training & renewal terms", status: "Weighted" },
-          { label: "Team adoption score", detail: "Can non-technical staff use it in week one?", status: "Critical" },
-          { label: "Integration fit", detail: "Connects cleanly to accounting & email", status: "Checked" },
+          { label: "Total cost of ownership", detail: "Licenses, setup, training and renewal terms", status: "Weighted" },
+          { label: "Team adoption fit", detail: "Usability for non-technical team members", status: "Critical" },
+          { label: "Integration fit", detail: "Compatibility with accounting and email tools", status: "Checked" },
         ],
       },
       {
         id: "rollout",
         label: "Rollout Plan",
         heading: "Launch tools your team actually uses",
-        summary: "Phased migration plan with internal champions, training bites and a 30-day adoption check.",
+        summary: "Illustrative view: phased migration plan with internal champions, training and adoption reviews.",
         items: [
           { label: "Data clean-up", detail: "Archive duplicates before importing live records", status: "Step 1" },
-          { label: "Pilot cohort", detail: "Test workflow with 3 users for two weeks", status: "Step 2" },
-          { label: "Full cut-over", detail: "Short guide video, Q&A and sunset old sheet", status: "Step 3" },
+          { label: "Pilot cohort", detail: "Test workflow with a small user group first", status: "Step 2" },
+          { label: "Full cut-over", detail: "Short guide, Q&A and retire legacy sheet", status: "Step 3" },
         ],
       },
-    ],
-    metrics: [
-      { label: "Fit", value: 89 },
-      { label: "Security", value: 82 },
-      { label: "Adoption", value: 85 },
     ],
   },
 ];
 
-export const BUNDLE_INFO = {
-  id: "bundle" as const,
+export type BundleInfo = {
+  id: "bundle";
+  category: string;
+  title: string;
+  description: string;
+  price: number;
+  originalPrice: number;
+  savings: number;
+  priceLabel: string;
+  /** Optional external Payhip checkout link. Leave unset while in demo mode. */
+  payhipUrl?: string;
+  deliverables: string[];
+};
+
+export const BUNDLE_INFO: BundleInfo = {
+  id: "bundle",
   category: "Complete Collection",
   title: "The Business Toolkit Bundle",
   description:
-    "All four complementary kits in one cohesive system to structure growth, marketing, team operations and technology.",
+    "Four PDF/Excel toolkit pairs bundled in one ZIP archive, including the free 2-page check and a Start Here guide.",
   price: 4500,
   originalPrice: 6000,
   savings: 1500,
   priceLabel: "KSh 4,500 once",
+  payhipUrl: undefined,
   deliverables: [
-    "All 4 complete digital toolkits (Growth & Strategy, Marketing & Communication, People & Operations, and Technology)",
-    "20+ editable templates, scorecards, calculators, checklists & script packs",
-    "Unified 90-day rollout sequence showing which kit to implement first",
-    "One-time purchase with instant digital delivery in the proposed live shop",
-    "Practical self-paced guidance — no subscription or retainer required",
+    "All four PDF/Excel pairs (Growth Planner, Marketing & Communication, People & Operations, Digital Readiness)",
+    "Free 2-page business readiness check",
+    "Start Here guide explaining where to begin and how the four kits fit together",
+    "Packaged as a single convenient ZIP download",
+    "One-time purchase · Payhip checkout link ready to connect when live",
   ],
 };
 
 export type AssessmentOption = {
   id: string;
   label: string;
-  score: 1 | 2 | 3;
+  score: 0 | 1 | 2;
 };
 
 export type AssessmentAreaMeta = {
@@ -321,35 +328,35 @@ export const ASSESSMENT_AREAS: AssessmentAreaMeta[] = [
     label: "Growth & Strategy",
     recommendedKitId: "growth",
     recommendationNote:
-      "Lock in one focused 90-day priority, translate it into monthly milestones and keep a weekly leadership review rhythm.",
+      "Start with the 90-Day Business Growth Planner to lock in one focused priority, translate it into monthly milestones and keep a weekly review rhythm.",
   },
   {
     id: "marketing",
     label: "Marketing & Communication",
     recommendedKitId: "marketing",
     recommendationNote:
-      "Define your ideal buyer, sharpen your offer messaging and concentrate effort on channels that generate consistent enquiries.",
+      "Start with the Marketing & Communication Kit to define your ideal buyer, sharpen your offer messaging and focus on channels that bring consistent enquiries.",
   },
   {
     id: "people",
     label: "People & Operations",
     recommendedKitId: "people",
     recommendationNote:
-      "Clarify role scorecards, onboarding steps and repeatable operating routines so delivery runs smoothly beyond the founder.",
+      "Start with the People & Operations Kit to clarify role scorecards, onboarding steps and repeatable operating routines beyond the founder.",
   },
   {
     id: "finance",
     label: "Financial Planning",
     recommendedKitId: "growth",
     recommendationNote:
-      "Start with the 90-Day Business Growth Planner to build realistic revenue targets, deal-value math and margin checks. For deeper cash-flow or accounting work, ask about tailored Zen Advisory support.",
+      "Start with the 90-Day Business Growth Planner to build realistic revenue targets, deal-value math and monthly planning habits. For deeper financial work, reach out for tailored Zen Advisory support.",
   },
   {
     id: "digital",
     label: "Technology",
     recommendedKitId: "digital",
     recommendationNote:
-      "Audit your current workflows and select practical, secure tools your team will actually adopt without adding manual friction.",
+      "Start with the Digital Readiness Kit to audit current workflows and select practical, secure tools your team will actually adopt.",
   },
 ];
 
@@ -368,9 +375,9 @@ export const ASSESSMENT_QUESTIONS: AssessmentQuestion[] = [
     dimension: "growth",
     question: "How clear is your business growth plan for the next 90 days?",
     options: [
-      { id: "q1-a", label: "I am not sure what to focus on", score: 1 },
-      { id: "q1-b", label: "I have goals, but no weekly plan", score: 2 },
-      { id: "q1-c", label: "I have clear targets and a review rhythm", score: 3 },
+      { id: "q1-a", label: "I am not sure what to focus on", score: 0 },
+      { id: "q1-b", label: "I have goals, but no weekly plan", score: 1 },
+      { id: "q1-c", label: "I have clear targets and a review rhythm", score: 2 },
     ],
   },
   {
@@ -379,9 +386,9 @@ export const ASSESSMENT_QUESTIONS: AssessmentQuestion[] = [
     dimension: "marketing",
     question: "How consistently do you attract and convert your ideal customers?",
     options: [
-      { id: "q2-a", label: "Mostly word-of-mouth with no clear message", score: 1 },
-      { id: "q2-b", label: "We promote occasionally, but results are unpredictable", score: 2 },
-      { id: "q2-c", label: "Clear audience, message and repeatable channel plan", score: 3 },
+      { id: "q2-a", label: "Mostly word-of-mouth with no clear message", score: 0 },
+      { id: "q2-b", label: "We promote occasionally, but results are unpredictable", score: 1 },
+      { id: "q2-c", label: "Clear audience, message and repeatable channel plan", score: 2 },
     ],
   },
   {
@@ -390,9 +397,9 @@ export const ASSESSMENT_QUESTIONS: AssessmentQuestion[] = [
     dimension: "people",
     question: "How clearly are team roles, onboarding and core operating routines defined?",
     options: [
-      { id: "q3-a", label: "Key decisions and delivery mostly depend on me", score: 1 },
-      { id: "q3-b", label: "Roles exist informally, with uneven routines and handovers", score: 2 },
-      { id: "q3-c", label: "Written role scorecards, onboarding and documented SOPs", score: 3 },
+      { id: "q3-a", label: "Key decisions and delivery mostly depend on me", score: 0 },
+      { id: "q3-b", label: "Roles exist informally, with uneven routines and handovers", score: 1 },
+      { id: "q3-c", label: "Written role scorecards, onboarding and documented SOPs", score: 2 },
     ],
   },
   {
@@ -401,9 +408,9 @@ export const ASSESSMENT_QUESTIONS: AssessmentQuestion[] = [
     dimension: "finance",
     question: "How clearly do you track monthly revenue targets, margins and cash visibility?",
     options: [
-      { id: "q4-a", label: "We mainly check bank balance without monthly forecasts", score: 1 },
-      { id: "q4-b", label: "We track income and costs, but rarely review targets or margins", score: 2 },
-      { id: "q4-c", label: "Clear monthly revenue goals, margin tracking and regular reviews", score: 3 },
+      { id: "q4-a", label: "We mainly check bank balance without monthly forecasts", score: 0 },
+      { id: "q4-b", label: "We track income and costs, but rarely review targets or margins", score: 1 },
+      { id: "q4-c", label: "Clear monthly revenue goals, margin tracking and regular reviews", score: 2 },
     ],
   },
   {
@@ -412,9 +419,9 @@ export const ASSESSMENT_QUESTIONS: AssessmentQuestion[] = [
     dimension: "digital",
     question: "How well do your current systems and software support growth?",
     options: [
-      { id: "q5-a", label: "Mostly spreadsheets, chats and manual tracking", score: 1 },
-      { id: "q5-b", label: "Disconnected tools that duplicate manual effort", score: 2 },
-      { id: "q5-c", label: "Right-sized systems adopted well by the team", score: 3 },
+      { id: "q5-a", label: "Mostly spreadsheets, chats and manual tracking", score: 0 },
+      { id: "q5-b", label: "Disconnected tools that duplicate manual effort", score: 1 },
+      { id: "q5-c", label: "Right-sized systems adopted well by the team", score: 2 },
     ],
   },
 ];

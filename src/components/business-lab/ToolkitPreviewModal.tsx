@@ -4,6 +4,7 @@ import {
   CheckCircle2,
   Cpu,
   CreditCard,
+  ExternalLink,
   Layers,
   Lock,
   Megaphone,
@@ -86,6 +87,7 @@ export default function ToolkitPreviewModal({
   const title = isBundle ? BUNDLE_INFO.title : toolkit?.title ?? "";
   const category = isBundle ? BUNDLE_INFO.category : toolkit?.category ?? "";
   const deliverables = isBundle ? BUNDLE_INFO.deliverables : toolkit?.deliverables ?? [];
+  const payhipUrl = isBundle ? BUNDLE_INFO.payhipUrl : toolkit?.payhipUrl;
   const HeaderIcon = isBundle ? Layers : toolkit ? PILLAR_ICONS[toolkit.id] : Layers;
 
   const handleConfirmDemo = () => {
@@ -131,7 +133,7 @@ export default function ToolkitPreviewModal({
                     {category}
                   </span>
                   <span className="rounded-full border border-accent/35 bg-accent/10 px-2.5 py-0.5 font-mono text-[0.65rem] font-semibold uppercase tracking-wider text-accent">
-                    {view === "preview" ? "Preview" : "Demo Checkout"}
+                    {view === "preview" ? "Illustrative Preview" : "Demo Checkout"}
                   </span>
                 </div>
                 <h2
@@ -171,12 +173,12 @@ export default function ToolkitPreviewModal({
                     {/* Inside-the-kit interactive preview */}
                     {isBundle ? (
                       <div className="rounded-[calc(var(--radius-card)*0.65)] border border-border bg-background/60 p-4 sm:p-5">
-                        <div className="mb-3 flex items-center justify-between gap-2">
+                        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                           <span className="font-mono text-[0.6875rem] font-semibold uppercase tracking-[var(--label-tracking)] text-accent">
-                            Included in the complete collection
+                            Included in the ZIP bundle
                           </span>
                           <span className="font-mono text-[0.7rem] text-muted-foreground">
-                            4 Kits · 20+ Templates
+                            4 PDF/Excel pairs + Start Here + 2-page check
                           </span>
                         </div>
                         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -197,8 +199,8 @@ export default function ToolkitPreviewModal({
                                   <p className="mt-0.5 text-sm font-semibold text-foreground">
                                     {item.title}
                                   </p>
-                                  <p className="mt-1 font-mono text-[0.7rem] text-accent">
-                                    {item.priceLabel} value
+                                  <p className="mt-1 font-mono text-[0.65rem] text-accent">
+                                    {item.formatSpec}
                                   </p>
                                 </div>
                               </div>
@@ -234,7 +236,7 @@ export default function ToolkitPreviewModal({
                             .map((tab) => (
                               <div key={tab.id} className="mt-4">
                                 <p className="font-mono text-[0.65rem] uppercase tracking-[var(--label-tracking)] text-accent">
-                                  Sample Template View
+                                  Illustrative Mock-Up View
                                 </p>
                                 <h3 className="mt-1 text-xl text-foreground [font-family:var(--font-heading)]">
                                   {tab.heading}
@@ -306,7 +308,7 @@ export default function ToolkitPreviewModal({
                           {isBundle && (
                             <p className="mt-2 inline-flex items-center gap-1 rounded-full bg-accent/15 px-2.5 py-0.5 font-mono text-[0.65rem] font-semibold text-accent">
                               <Sparkles className="h-3 w-3" />
-                              Save {formatKsh(BUNDLE_INFO.savings)} (25%)
+                              Save {formatKsh(BUNDLE_INFO.savings)}
                             </p>
                           )}
                         </div>
@@ -348,7 +350,7 @@ export default function ToolkitPreviewModal({
                             Better value
                           </p>
                           <p className="text-xs text-muted-foreground">
-                            Get all 4 toolkits in The Business Toolkit Bundle for {formatKsh(BUNDLE_INFO.price)} (save {formatKsh(BUNDLE_INFO.savings)}).
+                            Get all four PDF/Excel pairs, Start Here guide and free 2-page check in The Business Toolkit Bundle for {formatKsh(BUNDLE_INFO.price)} (save {formatKsh(BUNDLE_INFO.savings)}).
                           </p>
                         </div>
                         <button
@@ -376,14 +378,14 @@ export default function ToolkitPreviewModal({
                       <Info className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
                       <div className="text-xs leading-relaxed text-foreground">
                         <strong className="font-semibold text-accent">Demo Checkout Only:</strong>{" "}
-                        Live payments are disabled in this review prototype. No card or M-Pesa charges are made and no personal data is collected or transmitted.
+                        Live checkout is turned off in this prototype and prepared for external Payhip product links. No charges are made and no personal data is collected.
                       </div>
                     </div>
 
                     <div className="grid grid-cols-1 gap-6 md:grid-cols-5">
                       <div className="space-y-4 md:col-span-3">
                         <p className="font-mono text-[0.7rem] font-semibold uppercase tracking-[var(--label-tracking)] text-muted-foreground">
-                          Preview proposed payment method
+                          Preview payment option
                         </p>
                         <div className="grid grid-cols-2 gap-3">
                           <button
@@ -423,17 +425,27 @@ export default function ToolkitPreviewModal({
                         </div>
 
                         <div className="rounded-[var(--radius)] border border-border bg-background/50 p-4 text-xs text-muted-foreground">
-                          <div className="flex items-center gap-2 font-mono text-[0.6875rem] uppercase tracking-wider text-foreground">
-                            <Lock className="h-3.5 w-3.5 text-accent" />
-                            {paymentMethod === "mpesa"
-                              ? "M-Pesa Express flow preview"
-                              : "Card payment flow preview"}
-                          </div>
-                          <p className="mt-2 leading-relaxed">
-                            {paymentMethod === "mpesa"
-                              ? "In the approved live release, buyers would enter their mobile number, approve the prompt on their handset and unlock immediate downloads."
-                              : "In the approved live release, buyers would complete a secure encrypted one-time payment and receive an instant download link."}
-                          </p>
+                          {paymentMethod === "mpesa" ? (
+                            <>
+                              <div className="flex items-center gap-2 font-mono text-[0.6875rem] uppercase tracking-wider text-foreground">
+                                <Smartphone className="h-3.5 w-3.5 text-accent" />
+                                M-Pesa preview · Demo only
+                              </div>
+                              <p className="mt-2 leading-relaxed">
+                                No STK push is sent and no phone number is requested in this demo. When your Payhip product URLs are added, buyers will complete M-Pesa checkout directly on Payhip with instant file delivery.
+                              </p>
+                            </>
+                          ) : (
+                            <>
+                              <div className="flex items-center gap-2 font-mono text-[0.6875rem] uppercase tracking-wider text-foreground">
+                                <Lock className="h-3.5 w-3.5 text-accent" />
+                                Card preview · Demo only
+                              </div>
+                              <p className="mt-2 leading-relaxed">
+                                No card details are collected and no charge is made in this demo. When your Payhip product URLs are added, Visa and Mastercard payments will be handled on the external Payhip checkout page.
+                              </p>
+                            </>
+                          )}
                         </div>
                       </div>
 
@@ -464,7 +476,7 @@ export default function ToolkitPreviewModal({
                           </div>
                         </div>
                         <div className="flex items-center gap-2 text-[0.6875rem] text-muted-foreground">
-                          <ShieldCheck className="h-3.5 w-3.5 text-accent shrink-0" />
+                          <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-accent" />
                           <span>No charge will occur</span>
                         </div>
                       </div>
@@ -491,7 +503,7 @@ export default function ToolkitPreviewModal({
                     </h3>
                     <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
                       This simulated receipt demonstrates the post-checkout experience for{" "}
-                      <span className="text-foreground font-medium">{title}</span>. No payment was processed and no personal details were stored.
+                      <span className="font-medium text-foreground">{title}</span>. No payment was processed and no personal details were stored.
                     </p>
                     <div className="mt-6 w-full max-w-sm rounded-[var(--radius)] border border-border bg-card/80 p-4 text-left">
                       <div className="flex justify-between text-xs text-muted-foreground">
@@ -527,16 +539,30 @@ export default function ToolkitPreviewModal({
                   >
                     <p className="btn-label">Close preview</p>
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => setView("checkout")}
-                    className="btn-primary px-6 py-3"
-                  >
-                    <p className="btn-label inline-flex items-center gap-2">
-                      Demo checkout · {formatKsh(price)}
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </p>
-                  </button>
+                  {payhipUrl ? (
+                    <a
+                      href={payhipUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-primary px-6 py-3"
+                    >
+                      <p className="btn-label inline-flex items-center gap-2">
+                        Buy on Payhip · {formatKsh(price)}
+                        <ExternalLink className="h-3.5 w-3.5" />
+                      </p>
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setView("checkout")}
+                      className="btn-primary px-6 py-3"
+                    >
+                      <p className="btn-label inline-flex items-center gap-2">
+                        Demo checkout · {formatKsh(price)}
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </p>
+                    </button>
+                  )}
                 </>
               )}
               {view === "checkout" && (

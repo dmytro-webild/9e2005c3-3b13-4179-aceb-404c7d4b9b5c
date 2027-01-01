@@ -15,6 +15,7 @@ type FooterNotchRevealProps = {
   brand: string;
   logoSrc?: string;
   note?: string;
+  email?: string;
   columns?: Column[];
   socials?: Link[];
   copyright?: string;
@@ -23,7 +24,7 @@ type FooterNotchRevealProps = {
   className?: string;
 };
 
-const FooterNotchReveal = ({ brand, logoSrc, note, columns = [], socials = [], copyright, legal, ariaLabel, className }: FooterNotchRevealProps) => {
+const FooterNotchReveal = ({ brand, logoSrc, note, email, columns = [], socials = [], copyright, legal, ariaLabel, className }: FooterNotchRevealProps) => {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
@@ -43,6 +44,14 @@ const FooterNotchReveal = ({ brand, logoSrc, note, columns = [], socials = [], c
                 )}
               </RouterLink>
               {note && <p className="max-w-[18rem] text-pretty text-[length:var(--text-small)] leading-[1.45] text-deep-foreground/82">{note}</p>}
+              {email && (
+                <a
+                  href={`mailto:${email}`}
+                  className="text-[length:var(--text-small)] leading-[1.45] text-accent transition-colors duration-300 hover:text-deep-foreground [overflow-wrap:anywhere]"
+                >
+                  {email}
+                </a>
+              )}
             </div>
 
             {(columns.length > 0 || socials.length > 0) && (

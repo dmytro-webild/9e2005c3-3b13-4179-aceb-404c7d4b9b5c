@@ -292,7 +292,7 @@ export default function GrowthPlanner() {
                 </div>
                 <span className="inline-flex items-center gap-2 rounded-full border border-accent/35 bg-accent/10 px-3 py-1 font-mono text-[0.65rem] font-semibold uppercase tracking-wider text-accent">
                   <span className="size-1.5 animate-pulse rounded-full bg-accent print:hidden" />
-                  Sample
+                  Illustrative mock-up
                 </span>
               </div>
 

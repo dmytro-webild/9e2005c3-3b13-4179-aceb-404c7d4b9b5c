@@ -53,22 +53,24 @@ export default function ReadinessAssessment({
 }: ReadinessAssessmentProps) {
   const reduce = useReducedMotion();
   const [step, setStep] = useState(0);
-  const [answers, setAnswers] = useState<Record<string, 1 | 2 | 3>>({});
+  const [answers, setAnswers] = useState<Record<string, 0 | 1 | 2>>({});
+  const [priorityOverride, setPriorityOverride] = useState<AssessmentAreaId | null>(null);
   const [showResults, setShowResults] = useState(false);
 
   const currentQuestion = ASSESSMENT_QUESTIONS[step];
   const selectedScore = answers[currentQuestion.id];
+  const hasSelection = selectedScore !== undefined;
   const totalQuestions = ASSESSMENT_QUESTIONS.length;
-  const answeredCount = ASSESSMENT_QUESTIONS.filter((q) => Boolean(answers[q.id])).length;
+  const answeredCount = ASSESSMENT_QUESTIONS.filter((q) => answers[q.id] !== undefined).length;
   const allAnswered = answeredCount === totalQuestions;
-  const firstUnansweredIndex = ASSESSMENT_QUESTIONS.findIndex((q) => !answers[q.id]);
+  const firstUnansweredIndex = ASSESSMENT_QUESTIONS.findIndex((q) => answers[q.id] === undefined);
   const maxReachableStep = firstUnansweredIndex === -1 ? totalQuestions - 1 : firstUnansweredIndex;
   const progressPct = showResults ? 100 : ((step + 1) / totalQuestions) * 100;
 
   const result = useMemo(() => {
     const rawTotal = ASSESSMENT_QUESTIONS.reduce((sum, q) => sum + (answers[q.id] ?? 0), 0);
-    const maxTotal = totalQuestions * 3;
-    const overallPct = Math.round((rawTotal / maxTotal) * 100);
+    const maxTotal = totalQuestions * 2;
+    const scorePct = Math.round((rawTotal / maxTotal) * 100);
 
     const bucketScores: Record<AssessmentAreaId, { sum: number; count: number }> = {
       growth: { sum: 0, count: 0 },
@@ -85,52 +87,65 @@ export default function ReadinessAssessment({
 
     const dimensions = ASSESSMENT_AREAS.map((area) => {
       const b = bucketScores[area.id];
-      const pct = b.count > 0 ? Math.round((b.sum / (b.count * 3)) * 100) : 0;
+      const maxScore = b.count * 2;
+      const pct = maxScore > 0 ? Math.round((b.sum / maxScore) * 100) : 0;
       return {
         id: area.id,
         label: area.label,
         score: b.sum,
-        maxScore: b.count * 3,
+        maxScore,
         pct,
         recommendedKitId: area.recommendedKitId,
         recommendationNote: area.recommendationNote,
       };
     });
 
-    const minPct = Math.min(...dimensions.map((d) => d.pct));
-    const priorityIds = dimensions.filter((d) => d.pct === minPct).map((d) => d.id);
-    const topPriority = dimensions.find((d) => d.pct === minPct) ?? dimensions[0];
+    const minScore = Math.min(...dimensions.map((d) => d.score));
+    const tiedAreas = dimensions.filter((d) => d.score === minScore);
+    const priorityIds = tiedAreas.map((d) => d.id);
+    const activePriority =
+      tiedAreas.find((d) => d.id === priorityOverride) ?? tiedAreas[0] ?? dimensions[0];
     const recommendedKit =
-      TOOLKITS.find((t) => t.id === topPriority.recommendedKitId) ?? TOOLKITS[0];
-    const lowCount = dimensions.filter((d) => d.pct <= 67).length;
+      TOOLKITS.find((t) => t.id === activePriority.recommendedKitId) ?? TOOLKITS[0];
+    const lowCount = dimensions.filter((d) => d.score <= 1).length;
     const recommendBundle = lowCount >= 3;
 
-    const tier =
-      overallPct >= 80
-        ? "Scale Ready"
-        : overallPct >= 55
-          ? "Momentum Builder"
-          : "Foundation Stage";
+    const band =
+      rawTotal >= 8
+        ? "Sharpen and scale"
+        : rawTotal >= 4
+          ? "Strengthen the foundation"
+          : "Build the basics";
+
+    const bandNote =
+      rawTotal >= 8
+        ? "Core practices are largely in place. Focus on sharpening execution and scaling what works."
+        : rawTotal >= 4
+          ? "You have momentum in places, with a few key gaps worth tightening next."
+          : "Focus first on putting simple, repeatable basics in place across your priority area.";
 
     return {
       rawTotal,
       maxTotal,
-      overallPct,
+      scorePct,
       dimensions,
+      tiedAreas,
       priorityIds,
-      topPriority,
+      activePriority,
       recommendedKit,
       recommendBundle,
-      tier,
+      band,
+      bandNote,
     };
-  }, [answers, totalQuestions]);
+  }, [answers, priorityOverride, totalQuestions]);
 
-  const handleSelect = (score: 1 | 2 | 3) => {
+  const handleSelect = (score: 0 | 1 | 2) => {
     setAnswers((prev) => ({ ...prev, [currentQuestion.id]: score }));
+    setPriorityOverride(null);
   };
 
   const handleNext = () => {
-    if (!selectedScore) return;
+    if (!hasSelection) return;
     if (step < totalQuestions - 1) {
       setStep((s) => s + 1);
     } else if (allAnswered) {
@@ -149,13 +164,14 @@ export default function ReadinessAssessment({
 
   const handleRestart = () => {
     setAnswers({});
+    setPriorityOverride(null);
     setStep(0);
     setShowResults(false);
   };
 
   const radius = 50;
   const circumference = 2 * Math.PI * radius;
-  const dashOffset = circumference - (result.overallPct / 100) * circumference;
+  const dashOffset = circumference - (result.scorePct / 100) * circumference;
 
   return (
     <section
@@ -179,8 +195,8 @@ export default function ReadinessAssessment({
 
             <ul className="mt-7 space-y-3.5">
               {[
-                { icon: ClipboardCheck, text: "Five simple business questions" },
-                { icon: Sparkles, text: "Personalized toolkit recommendation" },
+                { icon: ClipboardCheck, text: "Five questions, scored 0–2 each (0–10 total)" },
+                { icon: Sparkles, text: "Personalized toolkit recommendation with tie-breaking" },
                 { icon: CheckCircle2, text: "No payment or sign-up in this demo" },
               ].map((item) => {
                 const Icon = item.icon;
@@ -195,8 +211,22 @@ export default function ReadinessAssessment({
               })}
             </ul>
 
+            {/* Scoring bands legend */}
+            <div className="mt-6 grid grid-cols-3 gap-2 rounded-[calc(var(--radius-card)*0.6)] border border-border/80 bg-card/50 p-3 text-center">
+              {[
+                { range: "0–3", label: "Build the basics" },
+                { range: "4–7", label: "Strengthen the foundation" },
+                { range: "8–10", label: "Sharpen and scale" },
+              ].map((b) => (
+                <div key={b.range} className="rounded-[var(--radius)] bg-background/50 px-2 py-2.5">
+                  <p className="font-mono text-xs font-bold text-accent">{b.range}</p>
+                  <p className="mt-1 text-[0.65rem] leading-tight text-muted-foreground">{b.label}</p>
+                </div>
+              ))}
+            </div>
+
             {/* Live step indicator dots */}
-            <div className="mt-8 rounded-[calc(var(--radius-card)*0.6)] border border-border/80 bg-card/60 p-4">
+            <div className="mt-5 rounded-[calc(var(--radius-card)*0.6)] border border-border/80 bg-card/60 p-4">
               <div className="mb-2.5 flex items-center justify-between">
                 <span className="font-mono text-[0.65rem] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
                   Assessment coverage
@@ -207,7 +237,7 @@ export default function ReadinessAssessment({
               </div>
               <div className="grid grid-cols-5 gap-2">
                 {ASSESSMENT_QUESTIONS.map((q, idx) => {
-                  const answered = Boolean(answers[q.id]);
+                  const answered = answers[q.id] !== undefined;
                   const active = !showResults && idx === step;
                   const canJump = !showResults && idx <= maxReachableStep;
                   return (
@@ -292,24 +322,29 @@ export default function ReadinessAssessment({
                               role="radio"
                               aria-checked={isSelected}
                               onClick={() => handleSelect(opt.score)}
-                              className={`group flex w-full cursor-pointer items-center gap-4 rounded-[calc(var(--radius-card)*0.5)] border px-4 py-4 text-left transition-all duration-250 ${
+                              className={`group flex w-full cursor-pointer items-center justify-between gap-4 rounded-[calc(var(--radius-card)*0.5)] border px-4 py-4 text-left transition-all duration-250 ${
                                 isSelected
                                   ? "border-accent bg-accent/12 text-foreground shadow-[0_0_24px_color-mix(in_srgb,var(--accent)_18%,transparent)]"
                                   : "border-border bg-card/70 text-foreground/85 hover:border-accent/45 hover:bg-card"
                               }`}
                             >
-                              <span
-                                aria-hidden="true"
-                                className={`flex size-5 shrink-0 items-center justify-center rounded-full border transition-colors ${
-                                  isSelected
-                                    ? "border-accent bg-accent"
-                                    : "border-muted-foreground/50 group-hover:border-accent/70"
-                                }`}
-                              >
-                                {isSelected && <span className="size-2 rounded-full bg-accent-foreground" />}
+                              <span className="flex items-center gap-4">
+                                <span
+                                  aria-hidden="true"
+                                  className={`flex size-5 shrink-0 items-center justify-center rounded-full border transition-colors ${
+                                    isSelected
+                                      ? "border-accent bg-accent"
+                                      : "border-muted-foreground/50 group-hover:border-accent/70"
+                                  }`}
+                                >
+                                  {isSelected && <span className="size-2 rounded-full bg-accent-foreground" />}
+                                </span>
+                                <span className="text-[length:var(--text-small)] leading-snug sm:text-[length:var(--text-body)]">
+                                  {opt.label}
+                                </span>
                               </span>
-                              <span className="text-[length:var(--text-small)] leading-snug sm:text-[length:var(--text-body)]">
-                                {opt.label}
+                              <span className="shrink-0 rounded-full border border-border/80 bg-background/60 px-2.5 py-0.5 font-mono text-[0.65rem] font-semibold text-muted-foreground">
+                                {opt.score} pts
                               </span>
                             </button>
                           );
@@ -330,7 +365,7 @@ export default function ReadinessAssessment({
                         <button
                           type="button"
                           onClick={handleNext}
-                          disabled={step === totalQuestions - 1 ? !allAnswered : !selectedScore}
+                          disabled={step === totalQuestions - 1 ? !allAnswered : !hasSelection}
                           className="btn-primary min-h-[3rem] px-6 disabled:cursor-not-allowed disabled:opacity-45"
                         >
                           <p className="btn-label inline-flex items-center gap-2">
@@ -369,7 +404,7 @@ export default function ReadinessAssessment({
 
                       {/* Score ring + breakdown */}
                       <div className="grid grid-cols-1 items-center gap-6 sm:grid-cols-[auto_1fr]">
-                        <div className="mx-auto flex flex-col items-center">
+                        <div className="mx-auto flex max-w-[11rem] flex-col items-center text-center">
                           <div className="relative size-32">
                             <svg className="size-full -rotate-90" viewBox="0 0 120 120" aria-hidden="true">
                               <circle
@@ -396,21 +431,22 @@ export default function ReadinessAssessment({
                             </svg>
                             <div className="absolute inset-0 flex flex-col items-center justify-center">
                               <span className="font-mono text-2xl font-bold text-foreground">
-                                {result.overallPct}
+                                {result.rawTotal}
                               </span>
                               <span className="font-mono text-[0.625rem] uppercase tracking-wider text-muted-foreground">
-                                / 100
+                                / {result.maxTotal}
                               </span>
                             </div>
                           </div>
-                          <span className="mt-2 rounded-full border border-accent/35 bg-accent/10 px-3 py-0.5 font-mono text-[0.65rem] font-semibold uppercase tracking-wider text-accent">
-                            {result.tier}
+                          <span className="mt-2.5 rounded-full border border-accent/35 bg-accent/10 px-3 py-1 font-mono text-[0.65rem] font-semibold uppercase tracking-wider text-accent">
+                            {result.band}
                           </span>
                         </div>
 
                         <div className="space-y-3">
                           {result.dimensions.map((dim, index) => {
-                            const isFocus = result.priorityIds.includes(dim.id);
+                            const isFocus = result.activePriority.id === dim.id;
+                            const isTied = result.priorityIds.includes(dim.id);
                             const AreaIcon = AREA_ICONS[dim.id];
                             return (
                               <div key={dim.id}>
@@ -427,14 +463,19 @@ export default function ReadinessAssessment({
                                         Priority
                                       </span>
                                     )}
+                                    {!isFocus && isTied && (
+                                      <span className="ml-1 font-mono text-[0.6rem] uppercase tracking-wider text-muted-foreground">
+                                        Tied
+                                      </span>
+                                    )}
                                   </span>
                                   <span className="font-mono text-[0.7rem] text-muted-foreground">
-                                    {dim.score}/{dim.maxScore} · {dim.pct}%
+                                    {dim.score} / {dim.maxScore}
                                   </span>
                                 </div>
                                 <div className="h-2 w-full overflow-hidden rounded-full bg-border/60">
                                   <motion.div
-                                    className={`h-full rounded-full ${isFocus ? "bg-accent" : "bg-accent/60"}`}
+                                    className={`h-full rounded-full ${isFocus ? "bg-accent" : "bg-accent/55"}`}
                                     initial={{ width: reduce ? `${dim.pct}%` : "0%" }}
                                     animate={{ width: `${dim.pct}%` }}
                                     transition={{ duration: 0.7, delay: index * 0.08, ease: EXPO_OUT }}
@@ -443,8 +484,43 @@ export default function ReadinessAssessment({
                               </div>
                             );
                           })}
+                          <p className="pt-1 text-xs leading-relaxed text-muted-foreground">
+                            {result.bandNote}
+                          </p>
                         </div>
                       </div>
+
+                      {/* User priority picker when two or more areas tie */}
+                      {result.tiedAreas.length > 1 && (
+                        <div className="rounded-[calc(var(--radius-card)*0.5)] border border-accent/35 bg-accent/8 p-4">
+                          <p className="font-mono text-[0.65rem] font-semibold uppercase tracking-[var(--label-tracking)] text-accent">
+                            Tie detected · Choose your top priority
+                          </p>
+                          <p className="mt-1 text-xs text-muted-foreground">
+                            Multiple areas share the lowest score ({result.activePriority.score}/{result.activePriority.maxScore}). Pick the one that matters most right now to update your toolkit recommendation:
+                          </p>
+                          <div className="mt-3 flex flex-wrap gap-2">
+                            {result.tiedAreas.map((area) => {
+                              const selected = result.activePriority.id === area.id;
+                              return (
+                                <button
+                                  key={area.id}
+                                  type="button"
+                                  onClick={() => setPriorityOverride(area.id)}
+                                  aria-pressed={selected}
+                                  className={`cursor-pointer rounded-[var(--radius-button)] border px-3.5 py-2 font-mono text-[0.6875rem] font-semibold uppercase tracking-wider transition-all ${
+                                    selected
+                                      ? "border-accent bg-accent text-accent-foreground"
+                                      : "border-border bg-card/80 text-foreground hover:border-accent/55"
+                                  }`}
+                                >
+                                  {area.label}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      )}
 
                       {/* Personalized recommendation */}
                       <div className="rounded-[calc(var(--radius-card)*0.55)] border border-accent/40 bg-card p-5">
@@ -459,15 +535,16 @@ export default function ReadinessAssessment({
                           })()}
                           <div className="min-w-0">
                             <p className="font-mono text-[0.65rem] font-semibold uppercase tracking-[var(--label-tracking)] text-accent">
-                              Recommended starting point · {result.topPriority.label}
+                              Recommended starting point · {result.activePriority.label}
                             </p>
                             <h4 className="mt-1 text-2xl leading-tight text-foreground [font-family:var(--font-heading)]">
                               {result.recommendedKit.title}
                             </h4>
-                            <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                              {result.topPriority.recommendationNote} Proposed price:{" "}
-                              <span className="font-mono text-foreground">{result.recommendedKit.priceLabel}</span>
-                              .
+                            <p className="mt-1 font-mono text-[0.6875rem] text-accent">
+                              {result.recommendedKit.formatSpec} · {result.recommendedKit.priceLabel}
+                            </p>
+                            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                              {result.activePriority.recommendationNote}
                             </p>
                           </div>
                         </div>
@@ -492,8 +569,8 @@ export default function ReadinessAssessment({
                         {result.recommendBundle && (
                           <div className="mt-4 flex flex-col items-start justify-between gap-2 border-t border-border/70 pt-3.5 sm:flex-row sm:items-center">
                             <p className="text-xs text-muted-foreground">
-                              Three or more areas scored 67% or below.{" "}
-                              <strong className="text-foreground">{BUNDLE_INFO.title}</strong> covers all four kits and saves{" "}
+                              Three or more areas scored 1 or below.{" "}
+                              <strong className="text-foreground">{BUNDLE_INFO.title}</strong> includes all four PDF/Excel pairs and saves{" "}
                               <span className="font-mono text-accent">KSh 1,500</span>.
                             </p>
                             <button
