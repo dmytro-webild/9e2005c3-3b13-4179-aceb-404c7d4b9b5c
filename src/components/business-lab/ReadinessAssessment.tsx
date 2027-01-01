@@ -1,10 +1,12 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   ArrowLeft,
   ArrowRight,
   CheckCircle2,
   ClipboardCheck,
+  Clock,
   Cpu,
   Megaphone,
   RotateCcw,
@@ -18,6 +20,7 @@ import TerminalTitleSweep from "@/components/kit/TerminalTitleSweep";
 import {
   ASSESSMENT_AREAS,
   ASSESSMENT_QUESTIONS,
+  BUSINESS_LAB_FULL_SHOP_ENABLED,
   BUNDLE_INFO,
   TOOLKITS,
   type AssessmentAreaId,
@@ -26,8 +29,9 @@ import {
 } from "@/data/businessLabData";
 
 type ReadinessAssessmentProps = {
-  onPreviewToolkit: (selection: ToolkitItem | "bundle") => void;
-  onJumpToPlanner: () => void;
+  assessmentOnly?: boolean;
+  onPreviewToolkit?: (selection: ToolkitItem | "bundle") => void;
+  onJumpToPlanner?: () => void;
 };
 
 const EXPO_OUT = [0.19, 1, 0.22, 1] as const;
@@ -48,10 +52,12 @@ const AREA_ICONS: Record<AssessmentAreaId, typeof TrendingUp> = {
 };
 
 export default function ReadinessAssessment({
+  assessmentOnly = !BUSINESS_LAB_FULL_SHOP_ENABLED,
   onPreviewToolkit,
   onJumpToPlanner,
 }: ReadinessAssessmentProps) {
   const reduce = useReducedMotion();
+  const cardRef = useRef<HTMLDivElement>(null);
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Record<string, 0 | 1 | 2>>({});
   const [priorityOverride, setPriorityOverride] = useState<AssessmentAreaId | null>(null);
@@ -97,6 +103,7 @@ export default function ReadinessAssessment({
         pct,
         recommendedKitId: area.recommendedKitId,
         recommendationNote: area.recommendationNote,
+        startingAction: area.startingAction,
       };
     });
 
@@ -118,16 +125,19 @@ export default function ReadinessAssessment({
           : "Build the basics";
 
     const bandNote =
-      rawTotal >= 8
-        ? "Core practices are largely in place. Focus on sharpening execution and scaling what works."
-        : rawTotal >= 4
-          ? "You have momentum in places, with a few key gaps worth tightening next."
-          : "Focus first on putting simple, repeatable basics in place across your priority area.";
+      rawTotal === maxTotal
+        ? "All five core areas are well established. Choose a priority below to keep sharpening execution and scaling what works."
+        : rawTotal >= 8
+          ? "Core practices are largely in place. Focus on sharpening execution and scaling what works."
+          : rawTotal >= 4
+            ? "You have momentum in places, with a few key gaps worth tightening next."
+            : "Focus first on putting simple, repeatable basics in place across your priority area.";
 
     return {
       rawTotal,
       maxTotal,
       scorePct,
+      minScore,
       dimensions,
       tiedAreas,
       priorityIds,
@@ -150,6 +160,7 @@ export default function ReadinessAssessment({
       setStep((s) => s + 1);
     } else if (allAnswered) {
       setShowResults(true);
+      cardRef.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
     }
   };
 
@@ -176,28 +187,46 @@ export default function ReadinessAssessment({
   return (
     <section
       aria-label="Free Readiness Assessment"
-      className="relative py-[var(--section-space)] text-foreground"
+      className={`relative text-foreground ${
+        assessmentOnly
+          ? "py-[clamp(2rem,4vw,3.5rem)]"
+          : "py-[var(--section-space)]"
+      }`}
     >
       <div className="mx-auto w-[var(--container)]">
-        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Left editorial column */}
           <div className="lg:col-span-5">
             <p className="mb-3 font-mono text-[length:var(--text-label)] font-semibold uppercase leading-[1.3] tracking-[var(--label-tracking)] text-accent">
               Free Readiness Assessment
             </p>
             <TerminalTitleSweep
-              text="Not sure where to start?"
-              className="max-w-[14em] text-balance text-[length:var(--text-h1)] leading-none tracking-[-0.04em] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]"
+              text={assessmentOnly ? "Find your starting point." : "Not sure where to start?"}
+              className={`max-w-[14em] text-balance leading-none tracking-[-0.04em] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] ${
+                assessmentOnly ? "text-[length:var(--text-h2)]" : "text-[length:var(--text-h1)]"
+              }`}
             />
-            <p className="mt-[clamp(1.25rem,2.4vw,1.75rem)] max-w-[34rem] text-pretty text-[length:var(--text-body)] leading-[1.5] text-muted-foreground">
-              Take a short business health check across growth &amp; strategy, marketing &amp; communication, people &amp; operations, financial planning and technology. Get a clear starting recommendation without sharing contact information.
+            <p className="mt-[clamp(1rem,2vw,1.5rem)] max-w-[34rem] text-pretty text-[length:var(--text-body)] leading-[1.5] text-muted-foreground">
+              {assessmentOnly
+                ? "Answer five quick questions across growth & strategy, marketing & communication, people & operations, financial planning and technology to see your score and one practical starting action."
+                : "Take a short business health check across growth & strategy, marketing & communication, people & operations, financial planning and technology. Get a clear starting recommendation without sharing contact information."}
             </p>
 
-            <ul className="mt-7 space-y-3.5">
+            <ul className="mt-6 space-y-3">
               {[
                 { icon: ClipboardCheck, text: "Five questions, scored 0–2 each (0–10 total)" },
-                { icon: Sparkles, text: "Personalized toolkit recommendation with tie-breaking" },
-                { icon: CheckCircle2, text: "No payment or sign-up in this demo" },
+                {
+                  icon: Sparkles,
+                  text: assessmentOnly
+                    ? "Personalized focus area and practical starting action"
+                    : "Personalized toolkit recommendation with tie-breaking",
+                },
+                {
+                  icon: CheckCircle2,
+                  text: assessmentOnly
+                    ? "No payment, registration or contact details required"
+                    : "No payment or sign-up in this demo",
+                },
               ].map((item) => {
                 const Icon = item.icon;
                 return (
@@ -273,7 +302,7 @@ export default function ReadinessAssessment({
           </div>
 
           {/* Right interactive card */}
-          <div className="relative mt-[0.875rem] lg:col-span-7">
+          <div ref={cardRef} className="relative mt-[0.875rem] scroll-mt-[6.5rem] lg:col-span-7 lg:scroll-mt-[8.5rem]">
             <div
               aria-hidden="true"
               className="absolute bottom-[calc(100%-1px)] left-[14%] right-[14%] h-[0.875rem] bg-deep [clip-path:polygon(0.875rem_0,calc(100%-0.875rem)_0,100%_100%,0_100%)]"
@@ -344,7 +373,7 @@ export default function ReadinessAssessment({
                                 </span>
                               </span>
                               <span className="shrink-0 rounded-full border border-border/80 bg-background/60 px-2.5 py-0.5 font-mono text-[0.65rem] font-semibold text-muted-foreground">
-                                {opt.score} pts
+                                {opt.score === 1 ? "1 pt" : `${opt.score} pts`}
                               </span>
                             </button>
                           );
@@ -494,10 +523,14 @@ export default function ReadinessAssessment({
                       {result.tiedAreas.length > 1 && (
                         <div className="rounded-[calc(var(--radius-card)*0.5)] border border-accent/35 bg-accent/8 p-4">
                           <p className="font-mono text-[0.65rem] font-semibold uppercase tracking-[var(--label-tracking)] text-accent">
-                            Tie detected · Choose your top priority
+                            {result.minScore === 2
+                              ? "All areas scored 2/2 · Choose your next focus"
+                              : "Tie detected · Choose your top priority"}
                           </p>
                           <p className="mt-1 text-xs text-muted-foreground">
-                            Multiple areas share the lowest score ({result.activePriority.score}/{result.activePriority.maxScore}). Pick the one that matters most right now to update your toolkit recommendation:
+                            {result.minScore === 2
+                              ? "Strong foundations across every area. Pick the area you want to sharpen and scale next to view a practical starting action:"
+                              : `Multiple areas share the lowest score (${result.activePriority.score}/${result.activePriority.maxScore}). Pick the one that matters most right now to update your ${assessmentOnly ? "recommended focus area and starting action" : "toolkit recommendation"}:`}
                           </p>
                           <div className="mt-3 flex flex-wrap gap-2">
                             {result.tiedAreas.map((area) => {
@@ -523,66 +556,123 @@ export default function ReadinessAssessment({
                       )}
 
                       {/* Personalized recommendation */}
-                      <div className="rounded-[calc(var(--radius-card)*0.55)] border border-accent/40 bg-card p-5">
-                        <div className="flex items-start gap-3.5">
-                          {(() => {
-                            const RecIcon = PILLAR_ICONS[result.recommendedKit.id];
-                            return (
-                              <div className="flex size-10 shrink-0 items-center justify-center rounded-[var(--radius)] bg-accent text-accent-foreground">
-                                <RecIcon className="h-5 w-5" />
+                      {assessmentOnly ? (
+                        <div className="rounded-[calc(var(--radius-card)*0.55)] border border-accent/40 bg-card p-5">
+                          <div className="flex items-start gap-3.5">
+                            {(() => {
+                              const FocusIcon = AREA_ICONS[result.activePriority.id];
+                              return (
+                                <div className="flex size-10 shrink-0 items-center justify-center rounded-[var(--radius)] bg-accent text-accent-foreground">
+                                  <FocusIcon className="h-5 w-5" />
+                                </div>
+                              );
+                            })()}
+                            <div className="min-w-0 flex-1">
+                              <p className="font-mono text-[0.65rem] font-semibold uppercase tracking-[var(--label-tracking)] text-accent">
+                                Recommended focus area
+                              </p>
+                              <h4 className="mt-1 text-2xl leading-tight text-foreground [font-family:var(--font-heading)]">
+                                {result.activePriority.label}
+                              </h4>
+                              <div className="mt-4 rounded-[var(--radius)] border border-border/80 bg-deep/75 p-4">
+                                <p className="font-mono text-[0.625rem] font-semibold uppercase tracking-[var(--label-tracking)] text-accent">
+                                  One practical starting action
+                                </p>
+                                <p className="mt-1.5 text-sm leading-relaxed text-foreground/90">
+                                  {result.activePriority.startingAction}
+                                </p>
                               </div>
-                            );
-                          })()}
-                          <div className="min-w-0">
-                            <p className="font-mono text-[0.65rem] font-semibold uppercase tracking-[var(--label-tracking)] text-accent">
-                              Recommended starting point · {result.activePriority.label}
-                            </p>
-                            <h4 className="mt-1 text-2xl leading-tight text-foreground [font-family:var(--font-heading)]">
-                              {result.recommendedKit.title}
-                            </h4>
-                            <p className="mt-1 font-mono text-[0.6875rem] text-accent">
-                              {result.recommendedKit.formatSpec} · {result.recommendedKit.priceLabel}
-                            </p>
-                            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                              {result.activePriority.recommendationNote}
-                            </p>
+                              <p className="mt-3.5 flex items-center gap-2 text-xs text-muted-foreground">
+                                <Clock className="h-3.5 w-3.5 shrink-0 text-accent" />
+                                <span>Relevant Zen Business Lab toolkits are coming soon.</span>
+                              </p>
+                            </div>
                           </div>
-                        </div>
 
-                        <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
-                          <button
-                            type="button"
-                            onClick={() => onPreviewToolkit(result.recommendedKit)}
-                            className="btn-primary min-h-[2.875rem] px-5"
-                          >
-                            <p className="btn-label">Preview recommended kit</p>
-                          </button>
-                          <button
-                            type="button"
-                            onClick={onJumpToPlanner}
-                            className="btn-secondary min-h-[2.875rem] border border-border bg-deep px-5"
-                          >
-                            <p className="btn-label">Try the 90-day planner</p>
-                          </button>
-                        </div>
-
-                        {result.recommendBundle && (
-                          <div className="mt-4 flex flex-col items-start justify-between gap-2 border-t border-border/70 pt-3.5 sm:flex-row sm:items-center">
-                            <p className="text-xs text-muted-foreground">
-                              Three or more areas scored 1 or below.{" "}
-                              <strong className="text-foreground">{BUNDLE_INFO.title}</strong> includes all four PDF/Excel pairs and saves{" "}
-                              <span className="font-mono text-accent">KSh 1,500</span>.
-                            </p>
+                          <div className="mt-5 flex flex-col gap-2.5 border-t border-border/70 pt-4 sm:flex-row sm:items-center sm:justify-between">
                             <button
                               type="button"
-                              onClick={() => onPreviewToolkit("bundle")}
-                              className="cursor-pointer whitespace-nowrap font-mono text-[0.6875rem] font-semibold uppercase tracking-wider text-accent underline underline-offset-4 hover:text-foreground"
+                              onClick={handleRestart}
+                              className="btn-secondary min-h-[2.875rem] border border-border bg-deep px-5"
                             >
-                              Preview bundle
+                              <p className="btn-label inline-flex items-center gap-2">
+                                <RotateCcw className="h-3.5 w-3.5" />
+                                Retake assessment
+                              </p>
+                            </button>
+                            <Link
+                              to="/#contact"
+                              className="btn-primary min-h-[2.875rem] px-5"
+                            >
+                              <p className="btn-label inline-flex items-center gap-2">
+                                Discuss with Zen Advisory
+                                <ArrowRight className="h-3.5 w-3.5" />
+                              </p>
+                            </Link>
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="rounded-[calc(var(--radius-card)*0.55)] border border-accent/40 bg-card p-5">
+                          <div className="flex items-start gap-3.5">
+                            {(() => {
+                              const RecIcon = PILLAR_ICONS[result.recommendedKit.id];
+                              return (
+                                <div className="flex size-10 shrink-0 items-center justify-center rounded-[var(--radius)] bg-accent text-accent-foreground">
+                                  <RecIcon className="h-5 w-5" />
+                                </div>
+                              );
+                            })()}
+                            <div className="min-w-0">
+                              <p className="font-mono text-[0.65rem] font-semibold uppercase tracking-[var(--label-tracking)] text-accent">
+                                Recommended starting point · {result.activePriority.label}
+                              </p>
+                              <h4 className="mt-1 text-2xl leading-tight text-foreground [font-family:var(--font-heading)]">
+                                {result.recommendedKit.title}
+                              </h4>
+                              <p className="mt-1 font-mono text-[0.6875rem] text-accent">
+                                {result.recommendedKit.formatSpec} · {result.recommendedKit.priceLabel}
+                              </p>
+                              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                                {result.activePriority.recommendationNote}
+                              </p>
+                            </div>
+                          </div>
+
+                          <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
+                            <button
+                              type="button"
+                              onClick={() => onPreviewToolkit?.(result.recommendedKit)}
+                              className="btn-primary min-h-[2.875rem] px-5"
+                            >
+                              <p className="btn-label">Preview recommended kit</p>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => onJumpToPlanner?.()}
+                              className="btn-secondary min-h-[2.875rem] border border-border bg-deep px-5"
+                            >
+                              <p className="btn-label">Try the 90-day planner</p>
                             </button>
                           </div>
-                        )}
-                      </div>
+
+                          {result.recommendBundle && (
+                            <div className="mt-4 flex flex-col items-start justify-between gap-2 border-t border-border/70 pt-3.5 sm:flex-row sm:items-center">
+                              <p className="text-xs text-muted-foreground">
+                                Three or more areas scored 1 or below.{" "}
+                                <strong className="text-foreground">{BUNDLE_INFO.title}</strong> includes all four PDF/Excel pairs and saves{" "}
+                                <span className="font-mono text-accent">KSh 1,500</span>.
+                              </p>
+                              <button
+                                type="button"
+                                onClick={() => onPreviewToolkit?.("bundle")}
+                                className="cursor-pointer whitespace-nowrap font-mono text-[0.6875rem] font-semibold uppercase tracking-wider text-accent underline underline-offset-4 hover:text-foreground"
+                              >
+                                Preview bundle
+                              </button>
+                            </div>
+                          )}
+                        </div>
+                      )}
                     </motion.div>
                   )}
                 </AnimatePresence>

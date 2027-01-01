@@ -19,6 +19,7 @@ import {
   Info,
 } from "lucide-react";
 import {
+  BUSINESS_LAB_FULL_SHOP_ENABLED,
   BUNDLE_INFO,
   TOOLKITS,
   ZEN_LOGO_URL,
@@ -61,14 +62,14 @@ export default function ToolkitPreviewModal({
   const [demoRef, setDemoRef] = useState("ZEN-DEMO-4821");
 
   useEffect(() => {
-    if (!selection) return;
+    if (!BUSINESS_LAB_FULL_SHOP_ENABLED || !selection) return;
     setView("preview");
     setPaymentMethod("mpesa");
     setActiveTab(selection === "bundle" ? "growth" : selection.previewTabs[0]?.id ?? "");
   }, [selection]);
 
   useEffect(() => {
-    if (!selection) return;
+    if (!BUSINESS_LAB_FULL_SHOP_ENABLED || !selection) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
@@ -81,6 +82,10 @@ export default function ToolkitPreviewModal({
     };
   }, [selection, onClose]);
 
+  if (!BUSINESS_LAB_FULL_SHOP_ENABLED) {
+    return null;
+  }
+
   const isBundle = selection === "bundle";
   const toolkit = selection && selection !== "bundle" ? selection : null;
   const price = isBundle ? BUNDLE_INFO.price : toolkit?.price ?? 0;
@@ -91,6 +96,7 @@ export default function ToolkitPreviewModal({
   const HeaderIcon = isBundle ? Layers : toolkit ? PILLAR_ICONS[toolkit.id] : Layers;
 
   const handleConfirmDemo = () => {
+    if (!BUSINESS_LAB_FULL_SHOP_ENABLED) return;
     const code = Math.floor(1000 + Math.random() * 9000);
     setDemoRef(`ZEN-DEMO-${code}`);
     setView("confirmed");
