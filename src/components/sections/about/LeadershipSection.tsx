@@ -1,8 +1,8 @@
 import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { UserRound } from "lucide-react";
 import TerminalTitleSweep from "@/components/kit/TerminalTitleSweep";
+import Media from "@/components/kit/Media";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -10,9 +10,8 @@ export type Leader = {
   name: string;
   role: string;
   bio: string;
-  photoSrc?: string;
-  photoAlt?: string;
-  initials: string;
+  photoSrc: string;
+  photoAlt: string;
 };
 
 type LeadershipSectionProps = {
@@ -29,13 +28,17 @@ const DEFAULT_LEADERS: Leader[] = [
     name: "Zellipah Kaniaru",
     role: "Co-Founder & Leadership",
     bio: "Guides market entry, marketing and communication, and client advisory engagements across East Africa.",
-    initials: "ZK",
+    photoSrc:
+      "https://storage.googleapis.com/webild/users/user_3NEgz99GA9vqh0jkIb92JqCWpHl/uploaded-1798829487422-jdsdb850.png",
+    photoAlt: "Portrait of Zellipah Kaniaru, Co-Founder & Leadership at Zen Advisory",
   },
   {
-    name: "Kevin Karanja Kanyaru",
+    name: "Kevin Karanja",
     role: "Co-Founder & Leadership",
     bio: "Leads operational readiness, people systems, and digital and technology transformation programmes.",
-    initials: "KK",
+    photoSrc:
+      "https://storage.googleapis.com/webild/users/user_3NEgz99GA9vqh0jkIb92JqCWpHl/uploaded-1798829487423-rrh0tnqc.png",
+    photoAlt: "Portrait of Kevin Karanja, Co-Founder & Leadership at Zen Advisory",
   },
 ];
 
@@ -77,7 +80,7 @@ export default function LeadershipSection({
           </p>
         )}
 
-        <div className="mt-[clamp(2.5rem,5vw,4rem)] grid w-full max-w-[56rem] grid-cols-1 gap-[var(--gap)] sm:grid-cols-2 sm:gap-8">
+        <div className="mx-auto mt-[clamp(2.75rem,5vw,4.25rem)] grid w-full max-w-[58rem] grid-cols-1 items-stretch justify-center gap-[clamp(1.75rem,3vw,2.5rem)] sm:grid-cols-2 lg:gap-10">
           {leaders.map((leader, index) => (
             <motion.article
               key={leader.name}
@@ -85,28 +88,25 @@ export default function LeadershipSection({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "0px 0px -10% 0px" }}
               transition={{ duration: 0.7, delay: index * 0.1, ease: EXPO_OUT }}
-              className="group flex h-full flex-col items-center rounded-[var(--radius-card)] border border-border bg-card p-[clamp(1.75rem,3vw,2.5rem)] text-center transition-all duration-400 hover:border-accent/50 hover:shadow-[0_12px_36px_color-mix(in_srgb,var(--accent)_12%,transparent)]"
+              className="group relative mx-auto flex h-full w-full max-w-[26rem] flex-col items-center overflow-hidden rounded-[var(--radius-card)] border border-border/90 bg-card px-[clamp(1.75rem,3vw,2.5rem)] py-[clamp(2rem,3.2vw,2.75rem)] text-center transition-all duration-400 hover:border-accent/50 hover:shadow-[0_16px_42px_-12px_color-mix(in_srgb,var(--accent)_16%,transparent)] sm:max-w-none"
             >
-              <div className="relative mb-6 flex aspect-[4/5] w-full max-w-[15rem] items-center justify-center overflow-hidden rounded-[var(--radius-image)] border border-accent/25 bg-[linear-gradient(155deg,var(--deep)_0%,var(--secondary)_100%)]">
-                {leader.photoSrc ? (
-                  <img
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent_0%,color-mix(in_srgb,var(--accent)_60%,transparent)_50%,transparent_100%)] opacity-75 transition-opacity duration-400 group-hover:opacity-100"
+              />
+
+              <div className="mb-7 w-full max-w-[18.5rem] rounded-[calc(var(--radius-image)+0.375rem)] border border-accent/30 bg-deep p-2 shadow-[0_16px_36px_-18px_rgba(0,0,0,0.8)] transition-colors duration-400 group-hover:border-accent/55">
+                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[var(--radius-image)] bg-deep">
+                  <Media
                     src={leader.photoSrc}
-                    alt={leader.photoAlt ?? leader.name}
-                    loading="lazy"
+                    alt={leader.photoAlt}
+                    width={720}
+                    height={900}
+                    loading="eager"
                     decoding="async"
                     className="size-full object-cover object-top"
                   />
-                ) : (
-                  <div className="flex flex-col items-center justify-center gap-3 px-4 text-center">
-                    <span className="flex size-16 items-center justify-center rounded-full border border-accent/35 bg-accent/10 font-heading text-2xl tracking-wider text-accent">
-                      {leader.initials}
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[0.625rem] uppercase tracking-[0.14em] text-muted-foreground">
-                      <UserRound className="h-3 w-3 text-accent/80" />
-                      Portrait pending
-                    </span>
-                  </div>
-                )}
+                </div>
               </div>
 
               <h3 className="text-[length:var(--text-h3)] leading-[1.15] tracking-[-0.01em] text-foreground transition-colors duration-300 group-hover:text-accent [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]">
@@ -117,7 +117,9 @@ export default function LeadershipSection({
                 {leader.role}
               </p>
 
-              <p className="mt-3 max-w-[22rem] text-[length:var(--text-small)] leading-relaxed text-muted-foreground">
+              <div aria-hidden="true" className="my-4 h-px w-10 bg-accent/45" />
+
+              <p className="max-w-[22rem] text-pretty text-[length:var(--text-small)] leading-relaxed text-muted-foreground">
                 {leader.bio}
               </p>
             </motion.article>
