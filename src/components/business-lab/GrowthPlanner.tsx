@@ -792,7 +792,7 @@ export default function GrowthPlanner() {
                     Reset example
                   </button>
                 </div>
-                <p className="mt-3 text-xs text-muted-foreground/85">
+                <p className="mt-3 text-xs text-muted-foreground">
                   Your entries stay in this browser session. No personal data is sent or saved to Zen.
                 </p>
               </div>

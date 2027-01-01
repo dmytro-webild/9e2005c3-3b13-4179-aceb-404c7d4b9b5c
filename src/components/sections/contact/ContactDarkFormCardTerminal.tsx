@@ -158,7 +158,7 @@ const ContactDarkFormCardTerminal = ({
             <div aria-hidden="true" className="absolute bottom-[calc(100%-1px)] left-[16%] right-[16%] h-[0.875rem] bg-deep [clip-path:polygon(0.875rem_0,calc(100%-0.875rem)_0,100%_100%,0_100%)]" />
             <form onSubmit={form.onSubmit} className="flex flex-col gap-[clamp(1.25rem,2.6vw,2.25rem)]">
               {form.honeypot}
-              <div className="grid grid-cols-1 gap-[clamp(1.25rem,2.6vw,2.25rem)]sm:grid-cols-2 sm:gap-x-[clamp(1.5rem,2.8vw,2.5rem)]">
+              <div className="grid grid-cols-1 gap-[clamp(1.25rem,2.6vw,2.25rem)] sm:grid-cols-2 sm:gap-x-[clamp(1.5rem,2.8vw,2.5rem)]">
                 {(["name", "role", "phone", "email"] as const).map((key, index) => (
                   <motion.div key={key} {...fieldMotion(reduce, index)} className="flex min-w-0 flex-col gap-2">
                     <label htmlFor={`${uid}-${key}`} className="text-[length:var(--text-body)] leading-[1.4] [overflow-wrap:anywhere]">
@@ -172,7 +172,7 @@ const ContactDarkFormCardTerminal = ({
                       autoComplete={key === "name" ? "name" : key === "email" ? "email" : key === "phone" ? "tel" : "organization-title"}
                       placeholder={hint[key]}
                       disabled={form.sent}
-                      className="w-full min-w-0 border-0 border-b border-deep-foreground/25 bg-transparent pb-3 pt-1 text-[length:var(--text-body)] text-deep-foreground outline-none transition-colors duration-300 placeholder:text-deep-foreground/60 focus:border-accent disabled:opacity-60"
+                      className="w-full min-w-0 border-0 border-b border-deep-foreground/30 bg-transparent pb-3 pt-1 text-[length:var(--text-body)] text-deep-foreground outline-none transition-colors duration-300 placeholder:text-deep-foreground/72 focus:border-accent disabled:opacity-60"
                     />
                   </motion.div>
                 ))}
@@ -207,7 +207,7 @@ const ContactDarkFormCardTerminal = ({
                     rows={3}
                     placeholder={hint.topic}
                     disabled={form.sent}
-                    className="w-full min-w-0 resize-none border-0 border-b border-deep-foreground/25 bg-transparent pb-3 pt-1 text-[length:var(--text-body)] leading-[1.4] text-deep-foreground outline-none transition-colors duration-300 placeholder:text-deep-foreground/60 focus:border-accent disabled:opacity-60"
+                    className="w-full min-w-0 resize-none border-0 border-b border-deep-foreground/30 bg-transparent pb-3 pt-1 text-[length:var(--text-body)] leading-[1.4] text-deep-foreground outline-none transition-colors duration-300 placeholder:text-deep-foreground/72 focus:border-accent disabled:opacity-60"
                   />
                 )}
               </motion.div>

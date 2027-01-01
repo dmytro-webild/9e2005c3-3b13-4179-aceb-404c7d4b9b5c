@@ -94,7 +94,7 @@ const HeroParticleTruck = ({
               className="mb-[clamp(0.75rem,1.4vw,1.25rem)] flex items-center gap-[0.625rem]"
             >
               <div aria-hidden="true" className="size-[0.5rem] shrink-0 bg-accent" />
-              <p className="font-mono text-[length:var(--text-label)] font-semibold uppercase leading-[1.3] tracking-[var(--label-tracking)] text-deep-foreground/80">{label}</p>
+              <p className="font-mono text-[length:var(--text-label)] font-semibold uppercase leading-[1.3] tracking-[var(--label-tracking)] text-deep-foreground/90">{label}</p>
             </motion.div>
           )}
           <h1 aria-label={title} className="max-w-[min(100%,11em)] text-[length:min(var(--text-display),12.5vw)] leading-[0.98] tracking-[-0.035em] text-balance [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]">
@@ -119,7 +119,7 @@ const HeroParticleTruck = ({
               initial={reduce ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 1, delay: after }}
-              className="mt-[clamp(1rem,2vw,1.75rem)] max-w-[32rem] text-pretty text-[length:var(--text-body)] leading-[1.4] tracking-[0.02em] text-[color-mix(in_srgb,var(--deep-foreground)_65%,var(--deep))]"
+              className="mt-[clamp(1rem,2vw,1.75rem)] max-w-[32rem] text-pretty text-[length:var(--text-body)] leading-[1.4] tracking-[0.02em] text-[color-mix(in_srgb,var(--deep-foreground)_82%,var(--deep))]"
             >
               {description}
             </motion.p>

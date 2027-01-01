@@ -40,7 +40,7 @@ const TestimonialParticleRoad = ({
       <div className="pointer-events-none absolute inset-0 [background:radial-gradient(ellipse_55%_42%_at_50%_50%,color-mix(in_srgb,var(--deep)_62%,transparent),transparent)]" />
       <div className="relative flex min-h-[max(100svh,32rem)] items-center">
         <figure className="mx-auto flex w-[var(--container)] flex-col items-center text-center">
-          {label && <p className="text-[length:var(--text-body-lg)] leading-[1.3] text-[color-mix(in_srgb,var(--deep-foreground)_65%,var(--deep))]">{label}</p>}
+          {label && <p className="text-[length:var(--text-body-lg)] leading-[1.3] text-[color-mix(in_srgb,var(--deep-foreground)_80%,var(--deep))]">{label}</p>}
           <blockquote className={cn("max-w-[18em] text-[length:var(--text-h2)]", label && "mt-[clamp(0.75rem,1.4vw,1.25rem)]")}>
             <TerminalTitleSweep
               tag="p"
@@ -55,13 +55,13 @@ const TestimonialParticleRoad = ({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.6 }}
             transition={{ duration: kit.base, ease: kit.ease, delay: 0.15 }}
-            className="mt-[clamp(2rem,4vw,3rem)] flex max-w-full flex-col items-center gap-[1rem] border-t border-[color-mix(in_srgb,var(--deep-foreground)_20%,transparent)] pt-[clamp(1.25rem,2vw,1.75rem)] text-center sm:flex-row sm:text-left"
+            className="mt-[clamp(2rem,4vw,3rem)] flex max-w-full flex-col items-center gap-[1rem] border-t border-[color-mix(in_srgb,var(--deep-foreground)_25%,transparent)] pt-[clamp(1.25rem,2vw,1.75rem)] text-center sm:flex-row sm:text-left"
           >
             {avatarSrc && <Media src={avatarSrc} alt={avatarAlt ?? name} loading="lazy" decoding="async" className="size-[3rem] shrink-0 rounded-full object-cover" />}
             <div className="flex min-w-0 flex-col items-center gap-[0.375rem] sm:items-start">
               <p className="text-[length:var(--text-body)] font-medium leading-[1.2] [overflow-wrap:anywhere]">{name}</p>
               {meta && (
-                <div className="font-mono text-[length:var(--text-label)] uppercase leading-[1.3] tracking-[var(--label-tracking)] text-[color-mix(in_srgb,var(--deep-foreground)_65%,var(--deep))] [overflow-wrap:anywhere]">
+                <div className="font-mono text-[length:var(--text-label)] uppercase leading-[1.3] tracking-[var(--label-tracking)] text-[color-mix(in_srgb,var(--deep-foreground)_80%,var(--deep))] [overflow-wrap:anywhere]">
                   {role && <p className="inline">{role}</p>}
                   {role && company && <p aria-hidden="true" className="inline">, </p>}
                   {company && <p className="inline">{company}</p>}

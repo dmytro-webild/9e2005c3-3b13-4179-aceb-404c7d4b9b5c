@@ -25,7 +25,7 @@ const CtaParticleDust = ({ label, title = "The future of your work starts today"
   return (
     <section data-particle="close" aria-label={ariaLabel ?? title} className={cn("relative z-[1] flex min-h-[90svh] items-center text-deep-foreground", className)}>
       <div className="mx-auto flex w-[var(--container)] flex-col items-center py-[var(--section-space)] text-center [container-type:inline-size]">
-        {label && <p className="mb-[clamp(0.75rem,1.4vw,1.25rem)] text-[length:var(--text-body-lg)] leading-[1.3] text-[color-mix(in_srgb,var(--deep-foreground)_65%,var(--deep))]">{label}</p>}
+        {label && <p className="mb-[clamp(0.75rem,1.4vw,1.25rem)] text-[length:var(--text-body-lg)] leading-[1.3] text-[color-mix(in_srgb,var(--deep-foreground)_80%,var(--deep))]">{label}</p>}
         <TerminalTitleSweep
           text={title}
           from="color-mix(in srgb, var(--deep-foreground) 22%, var(--deep))"
