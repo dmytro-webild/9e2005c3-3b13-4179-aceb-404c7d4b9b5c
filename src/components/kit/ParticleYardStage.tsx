@@ -142,12 +142,14 @@ void main(){ float d = length(gl_PointCoord - .5); float a = smoothstep(.5, 0., 
 export default function ParticleYardStage({ introDelay = 0, variant = "logistics", set: custom, className, maxDpr, density = 1, pauseOffscreen = false }: ParticleYardStageProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const skyRef = useRef<HTMLDivElement>(null);
+  const fallbackRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const ready = useWebildHold(wrapRef);
 
   useEffect(() => {
     const wrap = wrapRef.current!;
     const sky = skyRef.current!;
+    const fallbackEl = fallbackRef.current;
     const canvas = canvasRef.current!;
     const set = custom ?? PARTICLE_SETS[variant] ?? PARTICLE_SETS.logistics;
     const host = wrap.closest("main") ?? document.documentElement;
@@ -157,7 +159,52 @@ export default function ParticleYardStage({ introDelay = 0, variant = "logistics
     const N = Math.round((small ? 34000 : 80000) * density);
     let disposed = false;
 
-    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: "high-performance" });
+    const mountFallback = () => {
+      canvas.style.display = "none";
+      sky.style.opacity = "1";
+      if (fallbackEl) fallbackEl.style.opacity = "1";
+      const listSections = () =>
+        Array.from(host.querySelectorAll<HTMLElement>("[data-particle]")).filter((el) => el.dataset.particle !== "none");
+      const heroEl = listSections().find((el) => el.dataset.particle === "hero");
+      if (heroEl && heroEl.dataset.heroLayout !== heroLayout) heroEl.dataset.heroLayout = heroLayout;
+      let fbRaf = 0;
+      const updateClip = () => {
+        fbRaf = 0;
+        let path = "";
+        for (const el of listSections()) {
+          const r = el.getBoundingClientRect();
+          const top = Math.max(0, Math.floor(r.top));
+          const bottom = Math.min(innerHeight, Math.ceil(r.bottom));
+          if (bottom > top) path += `M${Math.floor(r.left)} ${top}H${Math.ceil(r.right)}V${bottom}H${Math.floor(r.left)}Z`;
+        }
+        wrap.style.clipPath = path ? `path("${path}")` : "inset(100%)";
+      };
+      const scheduleClip = () => {
+        if (!fbRaf) fbRaf = requestAnimationFrame(updateClip);
+      };
+      updateClip();
+      ready();
+      addEventListener("scroll", scheduleClip, { passive: true });
+      addEventListener("resize", scheduleClip, { passive: true });
+      return () => {
+        cancelAnimationFrame(fbRaf);
+        removeEventListener("scroll", scheduleClip);
+        removeEventListener("resize", scheduleClip);
+      };
+    };
+
+    let renderer: THREE.WebGLRenderer;
+    try {
+      canvas.style.display = "";
+      renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: "high-performance" });
+      const gl = renderer.getContext();
+      if (!gl || gl.isContextLost()) {
+        renderer.dispose();
+        return mountFallback();
+      }
+    } catch {
+      return mountFallback();
+    }
     renderer.setPixelRatio(Math.min(devicePixelRatio, maxDpr ?? (small ? 1.5 : 2)));
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 200);
@@ -573,8 +620,18 @@ export default function ParticleYardStage({ introDelay = 0, variant = "logistics
     const tree = io ? new MutationObserver(watch) : null;
     tree?.observe(host, { childList: true });
 
+    let cleanupFallback: (() => void) | null = null;
+    const onContextLost = (e: Event) => {
+      e.preventDefault();
+      cancelAnimationFrame(raf);
+      if (!cleanupFallback && !disposed) cleanupFallback = mountFallback();
+    };
+    canvas.addEventListener("webglcontextlost", onContextLost, false);
+
     return () => {
       disposed = true;
+      canvas.removeEventListener("webglcontextlost", onContextLost);
+      cleanupFallback?.();
       io?.disconnect();
       tree?.disconnect();
       cancelAnimationFrame(raf);
@@ -599,6 +656,15 @@ export default function ParticleYardStage({ introDelay = 0, variant = "logistics
         ref={skyRef}
         className="absolute inset-0 transition-opacity duration-[600ms]"
         style={{ background: "radial-gradient(90% 55% at 62% 58%, color-mix(in oklab, var(--deep), var(--accent) 22%) 0%, color-mix(in oklab, var(--deep), black 15%) 32%, color-mix(in oklab, var(--deep), black 55%) 62%, color-mix(in oklab, var(--deep), black 72%) 100%)" }}
+      />
+      <div
+        ref={fallbackRef}
+        className="absolute inset-0 opacity-0 transition-opacity duration-500"
+        style={{
+          backgroundImage:
+            "radial-gradient(circle at 72% 42%, color-mix(in srgb, var(--accent) 18%, transparent) 0%, transparent 45%), radial-gradient(color-mix(in srgb, var(--accent) 18%, transparent) 1px, transparent 1px)",
+          backgroundSize: "100% 100%, 34px 34px",
+        }}
       />
       <canvas ref={canvasRef} className="absolute inset-0 block size-full" />
     </div>

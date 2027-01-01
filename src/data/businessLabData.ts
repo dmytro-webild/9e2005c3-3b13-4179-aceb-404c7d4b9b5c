@@ -1,5 +1,12 @@
 export type PillarId = "growth" | "marketing" | "people" | "digital";
 
+export type AssessmentAreaId =
+  | "growth"
+  | "marketing"
+  | "people"
+  | "finance"
+  | "digital";
+
 export type ToolkitItem = {
   id: PillarId;
   category: string;
@@ -32,20 +39,20 @@ export const TOOLKITS: ToolkitItem[] = [
     tagline: "Plan. Act. Grow.",
     title: "90-Day Business Growth Planner",
     description:
-      "Turn a business goal into a focused 90-day plan with practical targets and weekly reviews.",
+      "Turn one clear business priority into a structured 90-day execution plan with monthly financial targets, sales math and weekly review checkpoints.",
     price: 1500,
     priceLabel: "KSh 1,500",
     badge: "First Release",
     idealFor:
-      "Founders, SME directors and commercial leads who want weekly clarity instead of vague annual goals.",
+      "Founders, SME directors and commercial leads ready to replace vague annual goals with disciplined 90-day execution and measurable revenue targets.",
     outcome:
-      "Leave with one sharp 90-day priority, reverse-engineered sales math and a weekly review cadence.",
+      "Walk away with one focused quarterly priority, reverse-engineered sales and margin targets, assigned owners and a weekly accountability rhythm.",
     deliverables: [
-      "90-Day Strategic Focus Workbook (editable PDF & doc)",
-      "Monthly Revenue & Lead Target Calculator (Excel / Sheets)",
-      "Weekly Execution & Accountability Scorecard",
-      "Worked East African SME growth example",
-      "End-of-quarter review & next-cycle template",
+      "Editable 90-Day Strategic Focus & Priority Workbook (PDF & doc)",
+      "Monthly Revenue, Lead & Margin Target Calculator (Excel / Sheets)",
+      "Weekly Execution & Accountability Scorecard with RAG status",
+      "Worked East African SME growth & cash-target example",
+      "End-of-quarter review and next-cycle reset template",
     ],
     previewTabs: [
       {
@@ -94,20 +101,20 @@ export const TOOLKITS: ToolkitItem[] = [
     tagline: "Reach the right people.",
     title: "Marketing & Communication Kit",
     description:
-      "Identify your ideal customer, sharpen your message and plan channels that earn their keep.",
+      "Define your highest-value customer, sharpen your core message and build a focused channel plan that turns attention into qualified enquiries.",
     price: 1500,
     priceLabel: "KSh 1,500",
     badge: "Core Kit",
     idealFor:
-      "Growing businesses relying heavily on word-of-mouth or running inconsistent promotions with unclear returns.",
+      "Growing businesses relying heavily on ad-hoc referrals or running inconsistent campaigns without clear messaging or conversion tracking.",
     outcome:
-      "Build a clear customer profile, persuasive value proposition and a practical 30-day channel plan.",
+      "Leave with a sharp customer profile, consistent value proposition, repeatable 30-day outreach schedule and simple ROI tracker.",
     deliverables: [
-      "Ideal Customer & Buyer Insight Canvas",
-      "Core Messaging & Positioning One-Pager",
+      "Ideal Customer & Buyer Decision Canvas (editable worksheet)",
+      "Core Messaging, Positioning & Offer One-Pager",
       "30-Day Channel & Content Calendar Template",
-      "Simple Campaign Budget & ROI Tracker",
-      "Client Pitch & WhatsApp Follow-Up Scripts",
+      "Campaign Budget, Lead Source & Conversion Tracker (Excel / Sheets)",
+      "Sales Pitch, Referral & WhatsApp Follow-Up Script Pack",
     ],
     previewTabs: [
       {
@@ -156,20 +163,20 @@ export const TOOLKITS: ToolkitItem[] = [
     tagline: "Build a team that works.",
     title: "People & Operations Kit",
     description:
-      "Bring structure to hiring, onboarding, roles and operational routines as your business grows.",
+      "Bring clarity to hiring, onboarding, role ownership and repeatable delivery routines so daily operations scale smoothly beyond the founder.",
     price: 1500,
     priceLabel: "KSh 1,500",
     badge: "Core Kit",
     idealFor:
-      "Founders stepping out of daily firefighting who need dependable roles, onboarding and standard routines.",
+      "Founders and managers stepping back from daily firefighting who need dependable team ownership, faster onboarding and consistent delivery.",
     outcome:
-      "Establish clear ownership, repeatable SOPs and a structured 30-60-90 day onboarding experience.",
+      "Establish outcome-driven role scorecards, a structured 30-60-90 day onboarding plan and documented SOPs for core workflows.",
     deliverables: [
-      "Role Scorecard & Accountability Matrix Template",
-      "Structured Hiring & Interview Guide",
+      "Role Scorecard & Decision-Rights Matrix Template",
+      "Structured Hiring & Candidate Interview Guide",
       "30-60-90 Day New Hire Onboarding Checklist",
-      "Core Operations SOP Starter Library",
-      "Weekly Team Meeting & KPI Pulse Agenda",
+      "Core Operations & Client Handover SOP Starter Library",
+      "Weekly Team Operations Pulse & KPI Review Agenda",
     ],
     previewTabs: [
       {
@@ -214,24 +221,24 @@ export const TOOLKITS: ToolkitItem[] = [
   },
   {
     id: "digital",
-    category: "Digital Transformation",
+    category: "Technology",
     tagline: "Make technology work.",
     title: "Digital Readiness Kit",
     description:
-      "Evaluate your current systems and choose tools that fit your business, budget and people.",
+      "Audit your current workflows, spot manual bottlenecks and select reliable, right-sized technology that fits your team, budget and security needs.",
     price: 1500,
     priceLabel: "KSh 1,500",
     badge: "Core Kit",
     idealFor:
-      "Teams juggling disconnected spreadsheets, manual approvals or software purchases that never get adopted.",
+      "Teams juggling disconnected spreadsheets, chat-based approvals or software tools that create duplication instead of saving time.",
     outcome:
-      "Score your current tech stack, prioritize high-impact upgrades and choose fit-for-purpose software calmly.",
+      "Score your current systems honestly, compare vendors with weighted criteria and roll out new tools with strong team adoption.",
     deliverables: [
-      "Business Systems & Digital Maturity Audit Scorecard",
-      "Tool Selection & Vendor Comparison Matrix",
-      "Data Security & Access Hygiene Checklist",
+      "Business Systems & Technology Maturity Audit Scorecard",
+      "Weighted Tool Selection & Vendor Comparison Matrix",
+      "Data Security, Backup & Access Hygiene Checklist",
       "Budget-Tiered Tech Stack Roadmap (Starter to Scale)",
-      "Team Software Adoption & Rollout Plan",
+      "Phased Team Adoption, Pilot & Rollout Plan",
     ],
     previewTabs: [
       {
@@ -281,17 +288,17 @@ export const BUNDLE_INFO = {
   category: "Complete Collection",
   title: "The Business Toolkit Bundle",
   description:
-    "Four complementary kits for business owners ready to organize and grow.",
+    "All four complementary kits in one cohesive system to structure growth, marketing, team operations and technology.",
   price: 4500,
   originalPrice: 6000,
   savings: 1500,
   priceLabel: "KSh 4,500 once",
   deliverables: [
-    "All 4 complete digital toolkits (Growth, Marketing, People & Digital)",
-    "20+ editable templates, scorecards, calculators & scripts",
-    "Unified 90-day implementation sequence showing which kit to run first",
-    "Instant digital access in the proposed live shop (one-time fee)",
-    "No recurring subscription or consultancy retainer required",
+    "All 4 complete digital toolkits (Growth & Strategy, Marketing & Communication, People & Operations, and Technology)",
+    "20+ editable templates, scorecards, calculators, checklists & script packs",
+    "Unified 90-day rollout sequence showing which kit to implement first",
+    "One-time purchase with instant digital delivery in the proposed live shop",
+    "Practical self-paced guidance — no subscription or retainer required",
   ],
 };
 
@@ -301,10 +308,55 @@ export type AssessmentOption = {
   score: 1 | 2 | 3;
 };
 
+export type AssessmentAreaMeta = {
+  id: AssessmentAreaId;
+  label: string;
+  recommendedKitId: PillarId;
+  recommendationNote: string;
+};
+
+export const ASSESSMENT_AREAS: AssessmentAreaMeta[] = [
+  {
+    id: "growth",
+    label: "Growth & Strategy",
+    recommendedKitId: "growth",
+    recommendationNote:
+      "Lock in one focused 90-day priority, translate it into monthly milestones and keep a weekly leadership review rhythm.",
+  },
+  {
+    id: "marketing",
+    label: "Marketing & Communication",
+    recommendedKitId: "marketing",
+    recommendationNote:
+      "Define your ideal buyer, sharpen your offer messaging and concentrate effort on channels that generate consistent enquiries.",
+  },
+  {
+    id: "people",
+    label: "People & Operations",
+    recommendedKitId: "people",
+    recommendationNote:
+      "Clarify role scorecards, onboarding steps and repeatable operating routines so delivery runs smoothly beyond the founder.",
+  },
+  {
+    id: "finance",
+    label: "Financial Planning",
+    recommendedKitId: "growth",
+    recommendationNote:
+      "Start with the 90-Day Business Growth Planner to build realistic revenue targets, deal-value math and margin checks. For deeper cash-flow or accounting work, ask about tailored Zen Advisory support.",
+  },
+  {
+    id: "digital",
+    label: "Technology",
+    recommendedKitId: "digital",
+    recommendationNote:
+      "Audit your current workflows and select practical, secure tools your team will actually adopt without adding manual friction.",
+  },
+];
+
 export type AssessmentQuestion = {
   id: string;
   pillarLabel: string;
-  dimension: PillarId;
+  dimension: AssessmentAreaId;
   question: string;
   options: AssessmentOption[];
 };
@@ -334,29 +386,29 @@ export const ASSESSMENT_QUESTIONS: AssessmentQuestion[] = [
   },
   {
     id: "q3",
-    pillarLabel: "PEOPLE & ROLES",
+    pillarLabel: "PEOPLE & OPERATIONS",
     dimension: "people",
-    question: "How clearly are roles, onboarding and accountability defined?",
+    question: "How clearly are team roles, onboarding and core operating routines defined?",
     options: [
-      { id: "q3-a", label: "Key decisions and tasks mostly depend on me", score: 1 },
-      { id: "q3-b", label: "Roles exist informally, with uneven onboarding", score: 2 },
-      { id: "q3-c", label: "Written role scorecards and structured onboarding", score: 3 },
+      { id: "q3-a", label: "Key decisions and delivery mostly depend on me", score: 1 },
+      { id: "q3-b", label: "Roles exist informally, with uneven routines and handovers", score: 2 },
+      { id: "q3-c", label: "Written role scorecards, onboarding and documented SOPs", score: 3 },
     ],
   },
   {
     id: "q4",
-    pillarLabel: "OPERATIONS & ROUTINES",
-    dimension: "people",
-    question: "How smoothly do your core delivery and weekly routines run?",
+    pillarLabel: "FINANCIAL PLANNING",
+    dimension: "finance",
+    question: "How clearly do you track monthly revenue targets, margins and cash visibility?",
     options: [
-      { id: "q4-a", label: "We spend too much time firefighting urgent issues", score: 1 },
-      { id: "q4-b", label: "Work gets done, but quality depends on who handles it", score: 2 },
-      { id: "q4-c", label: "Documented routines, clear owners and steady tracking", score: 3 },
+      { id: "q4-a", label: "We mainly check bank balance without monthly forecasts", score: 1 },
+      { id: "q4-b", label: "We track income and costs, but rarely review targets or margins", score: 2 },
+      { id: "q4-c", label: "Clear monthly revenue goals, margin tracking and regular reviews", score: 3 },
     ],
   },
   {
     id: "q5",
-    pillarLabel: "DIGITAL TRANSFORMATION",
+    pillarLabel: "TECHNOLOGY",
     dimension: "digital",
     question: "How well do your current systems and software support growth?",
     options: [

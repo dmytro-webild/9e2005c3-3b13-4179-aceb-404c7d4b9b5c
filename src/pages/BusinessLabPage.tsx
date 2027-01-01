@@ -135,7 +135,7 @@ export default function BusinessLabPage() {
       <div id="lab-hero" data-section="lab-hero" className="print:hidden">
         <section
           aria-label="Zen Business Lab Hero"
-          className="relative z-[1] pt-[clamp(7.5rem,14svh,10rem)] pb-[clamp(2.5rem,5vw,4rem)]"
+          className="relative z-[1] pt-[clamp(7.75rem,14svh,10rem)] lg:pt-[clamp(9.75rem,16svh,11.5rem)] pb-[clamp(2.5rem,5vw,4rem)]"
         >
           <div className="mx-auto w-[var(--container)]">
             <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
@@ -350,7 +350,7 @@ export default function BusinessLabPage() {
                     </div>
                   </div>
 
-                  <p className="mt-3 text-[0.65rem] text-muted-foreground/80">
+                  <p className="mt-3 text-[0.65rem] text-muted-foreground">
                     Illustrative example · editable tools ({dash.label})
                   </p>
                 </div>
@@ -388,7 +388,7 @@ export default function BusinessLabPage() {
       </div>
 
       {/* 2. THE DIGITAL TOOLKIT COLLECTION */}
-      <div id="lab-toolkits" data-section="lab-toolkits" className="print:hidden">
+      <div id="lab-toolkits" data-section="lab-toolkits" className="scroll-mt-[6.5rem] lg:scroll-mt-[9rem] print:hidden">
         <section
           aria-label="The Digital Toolkit Collection"
           className="relative py-[var(--section-space)] text-foreground"
@@ -515,7 +515,7 @@ export default function BusinessLabPage() {
       </div>
 
       {/* 3. FREE READINESS ASSESSMENT */}
-      <div id="lab-assessment" data-section="lab-assessment" className="border-t border-border/60 bg-card/25 print:hidden">
+      <div id="lab-assessment" data-section="lab-assessment" className="scroll-mt-[6.5rem] border-t border-border/60 bg-card/25 lg:scroll-mt-[9rem] print:hidden">
         <ReadinessAssessment
           onPreviewToolkit={(selection) => setModalSelection(selection)}
           onJumpToPlanner={() => scrollToSection("lab-planner")}
@@ -523,12 +523,12 @@ export default function BusinessLabPage() {
       </div>
 
       {/* 4. INTERACTIVE 90-DAY BUSINESS GROWTH PLANNER */}
-      <div id="lab-planner" data-section="lab-planner" className="border-t border-border/60 print:border-t-0">
+      <div id="lab-planner" data-section="lab-planner" className="scroll-mt-[6.5rem] border-t border-border/60 lg:scroll-mt-[9rem] print:border-t-0">
         <GrowthPlanner />
       </div>
 
       {/* 5. HOW IT WORKS */}
-      <div id="lab-how" data-section="lab-how" className="border-t border-border/60 bg-card/25 print:hidden">
+      <div id="lab-how" data-section="lab-how" className="scroll-mt-[6.5rem] border-t border-border/60 bg-card/25 lg:scroll-mt-[9rem] print:hidden">
         <section
           aria-label="How It Works"
           className="relative py-[var(--section-space)] text-foreground"
@@ -598,7 +598,7 @@ export default function BusinessLabPage() {
       </div>
 
       {/* 6. ADVISORY BRIDGE CTA */}
-      <div id="lab-cta" data-section="lab-cta" className="border-t border-border/60 print:hidden">
+      <div id="lab-cta" data-section="lab-cta" className="scroll-mt-[6.5rem] border-t border-border/60 lg:scroll-mt-[9rem] print:hidden">
         <section
           aria-label="Zen Advisory Services"
           className="relative py-[var(--section-space)] text-foreground"

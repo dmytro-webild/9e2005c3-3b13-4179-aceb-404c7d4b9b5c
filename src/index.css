@@ -27,7 +27,7 @@
   --secondary: var(--secondary-cta);
   --secondary-foreground: var(--secondary-cta-text);
   --muted: #0c1d2b;
-  --muted-foreground: #8fa4b8;
+  --muted-foreground: #a7b9ca;
   --accent: var(--background-accent);
   --accent-foreground: #040d14;
   --deep: #07131e;
@@ -109,6 +109,16 @@
 }
 
 @layer base {
+  html {
+    scroll-padding-top: 6.5rem;
+  }
+
+  @media (min-width: 55rem) {
+    html {
+      scroll-padding-top: 9rem;
+    }
+  }
+
   * {
     border-color: var(--color-border);
     outline-color: color-mix(in srgb, var(--color-ring) 30%, transparent);
@@ -302,7 +312,7 @@
   [data-card="deep"] .kit-card {
     --foreground: var(--deep-foreground);
     --card-foreground: var(--deep-foreground);
-    --muted-foreground: #98aeb6;
+    --muted-foreground: #b2c3cf;
     --primary: #0f3240;
     --border: #1b3640;
     background: var(--deep);

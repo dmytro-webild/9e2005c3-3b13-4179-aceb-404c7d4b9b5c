@@ -12,12 +12,15 @@ import {
   Sparkles,
   TrendingUp,
   Users,
+  Wallet,
 } from "lucide-react";
 import TerminalTitleSweep from "@/components/kit/TerminalTitleSweep";
 import {
+  ASSESSMENT_AREAS,
   ASSESSMENT_QUESTIONS,
   BUNDLE_INFO,
   TOOLKITS,
+  type AssessmentAreaId,
   type PillarId,
   type ToolkitItem,
 } from "@/data/businessLabData";
@@ -36,11 +39,12 @@ const PILLAR_ICONS: Record<PillarId, typeof TrendingUp> = {
   digital: Cpu,
 };
 
-const PILLAR_NAMES: Record<PillarId, string> = {
-  growth: "Growth & Strategy",
-  marketing: "Marketing & Communication",
-  people: "People & Operations",
-  digital: "Digital Transformation",
+const AREA_ICONS: Record<AssessmentAreaId, typeof TrendingUp> = {
+  growth: TrendingUp,
+  marketing: Megaphone,
+  people: Users,
+  finance: Wallet,
+  digital: Cpu,
 };
 
 export default function ReadinessAssessment({
@@ -66,10 +70,11 @@ export default function ReadinessAssessment({
     const maxTotal = totalQuestions * 3;
     const overallPct = Math.round((rawTotal / maxTotal) * 100);
 
-    const bucketScores: Record<PillarId, { sum: number; count: number }> = {
+    const bucketScores: Record<AssessmentAreaId, { sum: number; count: number }> = {
       growth: { sum: 0, count: 0 },
       marketing: { sum: 0, count: 0 },
       people: { sum: 0, count: 0 },
+      finance: { sum: 0, count: 0 },
       digital: { sum: 0, count: 0 },
     };
 
@@ -78,15 +83,25 @@ export default function ReadinessAssessment({
       bucketScores[q.dimension].count += 1;
     });
 
-    const dimensions = (["growth", "marketing", "people", "digital"] as PillarId[]).map((id) => {
-      const b = bucketScores[id];
+    const dimensions = ASSESSMENT_AREAS.map((area) => {
+      const b = bucketScores[area.id];
       const pct = b.count > 0 ? Math.round((b.sum / (b.count * 3)) * 100) : 0;
-      return { id, label: PILLAR_NAMES[id], pct };
+      return {
+        id: area.id,
+        label: area.label,
+        score: b.sum,
+        maxScore: b.count * 3,
+        pct,
+        recommendedKitId: area.recommendedKitId,
+        recommendationNote: area.recommendationNote,
+      };
     });
 
-    const sortedLowest = [...dimensions].sort((a, b) => a.pct - b.pct);
-    const topPriorityId = sortedLowest[0]?.id ?? "growth";
-    const recommendedKit = TOOLKITS.find((t) => t.id === topPriorityId) ?? TOOLKITS[0];
+    const minPct = Math.min(...dimensions.map((d) => d.pct));
+    const priorityIds = dimensions.filter((d) => d.pct === minPct).map((d) => d.id);
+    const topPriority = dimensions.find((d) => d.pct === minPct) ?? dimensions[0];
+    const recommendedKit =
+      TOOLKITS.find((t) => t.id === topPriority.recommendedKitId) ?? TOOLKITS[0];
     const lowCount = dimensions.filter((d) => d.pct <= 67).length;
     const recommendBundle = lowCount >= 3;
 
@@ -97,7 +112,17 @@ export default function ReadinessAssessment({
           ? "Momentum Builder"
           : "Foundation Stage";
 
-    return { overallPct, dimensions, topPriorityId, recommendedKit, recommendBundle, tier };
+    return {
+      rawTotal,
+      maxTotal,
+      overallPct,
+      dimensions,
+      priorityIds,
+      topPriority,
+      recommendedKit,
+      recommendBundle,
+      tier,
+    };
   }, [answers, totalQuestions]);
 
   const handleSelect = (score: 1 | 2 | 3) => {
@@ -149,7 +174,7 @@ export default function ReadinessAssessment({
               className="max-w-[14em] text-balance text-[length:var(--text-h1)] leading-none tracking-[-0.04em] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]"
             />
             <p className="mt-[clamp(1.25rem,2.4vw,1.75rem)] max-w-[34rem] text-pretty text-[length:var(--text-body)] leading-[1.5] text-muted-foreground">
-              Take a short business health check across growth, marketing, people, operations and technology. Get a suggested next step without sharing your contact information.
+              Take a short business health check across growth &amp; strategy, marketing &amp; communication, people &amp; operations, financial planning and technology. Get a clear starting recommendation without sharing contact information.
             </p>
 
             <ul className="mt-7 space-y-3.5">
@@ -209,7 +234,7 @@ export default function ReadinessAssessment({
               </div>
             </div>
 
-            <p className="mt-5 flex items-start gap-2 text-xs leading-relaxed text-muted-foreground/85">
+            <p className="mt-5 flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
               <ShieldAlert className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground" />
               <span>
                 A self-assessment, not individualized financial, HR, legal or technical advice.
@@ -385,25 +410,31 @@ export default function ReadinessAssessment({
 
                         <div className="space-y-3">
                           {result.dimensions.map((dim, index) => {
-                            const isFocus = dim.id === result.topPriorityId;
+                            const isFocus = result.priorityIds.includes(dim.id);
+                            const AreaIcon = AREA_ICONS[dim.id];
                             return (
                               <div key={dim.id}>
                                 <div className="mb-1 flex items-center justify-between gap-2 text-xs">
-                                  <span className={isFocus ? "font-semibold text-accent" : "text-foreground/85"}>
-                                    {dim.label}
+                                  <span
+                                    className={`inline-flex items-center gap-1.5 ${
+                                      isFocus ? "font-semibold text-accent" : "text-foreground/90"
+                                    }`}
+                                  >
+                                    <AreaIcon className="h-3.5 w-3.5 shrink-0 opacity-85" />
+                                    <span>{dim.label}</span>
                                     {isFocus && (
-                                      <span className="ml-2 font-mono text-[0.6rem] uppercase tracking-wider text-accent/90">
+                                      <span className="ml-1 font-mono text-[0.6rem] uppercase tracking-wider text-accent">
                                         Priority
                                       </span>
                                     )}
                                   </span>
                                   <span className="font-mono text-[0.7rem] text-muted-foreground">
-                                    {dim.pct}%
+                                    {dim.score}/{dim.maxScore} · {dim.pct}%
                                   </span>
                                 </div>
                                 <div className="h-2 w-full overflow-hidden rounded-full bg-border/60">
                                   <motion.div
-                                    className={`h-full rounded-full ${isFocus ? "bg-accent" : "bg-accent/55"}`}
+                                    className={`h-full rounded-full ${isFocus ? "bg-accent" : "bg-accent/60"}`}
                                     initial={{ width: reduce ? `${dim.pct}%` : "0%" }}
                                     animate={{ width: `${dim.pct}%` }}
                                     transition={{ duration: 0.7, delay: index * 0.08, ease: EXPO_OUT }}
@@ -428,13 +459,13 @@ export default function ReadinessAssessment({
                           })()}
                           <div className="min-w-0">
                             <p className="font-mono text-[0.65rem] font-semibold uppercase tracking-[var(--label-tracking)] text-accent">
-                              Recommended starting point
+                              Recommended starting point · {result.topPriority.label}
                             </p>
                             <h4 className="mt-1 text-2xl leading-tight text-foreground [font-family:var(--font-heading)]">
                               {result.recommendedKit.title}
                             </h4>
                             <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                              {result.recommendedKit.description} Proposed price:{" "}
+                              {result.topPriority.recommendationNote} Proposed price:{" "}
                               <span className="font-mono text-foreground">{result.recommendedKit.priceLabel}</span>
                               .
                             </p>
@@ -461,8 +492,8 @@ export default function ReadinessAssessment({
                         {result.recommendBundle && (
                           <div className="mt-4 flex flex-col items-start justify-between gap-2 border-t border-border/70 pt-3.5 sm:flex-row sm:items-center">
                             <p className="text-xs text-muted-foreground">
-                              Multiple pillars scored as high-impact. The{" "}
-                              <strong className="text-foreground">{BUNDLE_INFO.title}</strong> saves{" "}
+                              Three or more areas scored 67% or below.{" "}
+                              <strong className="text-foreground">{BUNDLE_INFO.title}</strong> covers all four kits and saves{" "}
                               <span className="font-mono text-accent">KSh 1,500</span>.
                             </p>
                             <button

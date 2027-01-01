@@ -37,7 +37,7 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="platform" data-webild-section="FeaturesExpandCards" data-webild-section-id="FeaturesExpandCards-1" data-section="platform" data-gallery>
+      <div id="platform" data-webild-section="FeaturesExpandCards" data-webild-section-id="FeaturesExpandCards-1" data-section="platform" data-gallery className="scroll-mt-[6.5rem] lg:scroll-mt-[9rem]">
         <FeaturesExpandCards
           label="Our Expertise"
           title="Advisory services for regional growth"
@@ -91,7 +91,7 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="work" data-webild-section="GalleryParticleYard" data-webild-section-id="GalleryParticleYard-1" data-section="work">
+      <div id="work" data-webild-section="GalleryParticleYard" data-webild-section-id="GalleryParticleYard-1" data-section="work" className="scroll-mt-[6.5rem] lg:scroll-mt-[9rem]">
         <GalleryParticleYard
           label="Our Impact"
           title="Proven regional impact"
@@ -111,17 +111,12 @@ export default function HomePage() {
               value: 500,
               suffix: "+",
               label: "Projects completed"
-            },
-            {
-              value: 220,
-              suffix: "+",
-              label: "Projects completed"
             }
           ]}
         />
       </div>
 
-      <div id="about" data-webild-section="WhyUsSuccessStories" data-webild-section-id="WhyUsSuccessStories-1" data-section="about">
+      <div id="about" data-webild-section="WhyUsSuccessStories" data-webild-section-id="WhyUsSuccessStories-1" data-section="about" className="scroll-mt-[6.5rem] lg:scroll-mt-[9rem]">
         <WhyUsSuccessStories
           label="WHY US · CLIENT SUCCESS STORIES"
           title="How We've Helped Clients Across East Africa"
@@ -154,7 +149,7 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="contact" data-webild-section="ContactDarkFormCardTerminal" data-webild-section-id="ContactDarkFormCardTerminal-1" data-section="contact">
+      <div id="contact" data-webild-section="ContactDarkFormCardTerminal" data-webild-section-id="ContactDarkFormCardTerminal-1" data-section="contact" className="scroll-mt-[6.5rem] lg:scroll-mt-[9rem]">
         <ContactDarkFormCardTerminal
           label="Initiate Consultation"
           title="Discuss your expansion or capital strategy"

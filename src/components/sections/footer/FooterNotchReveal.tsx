@@ -42,7 +42,7 @@ const FooterNotchReveal = ({ brand, logoSrc, note, columns = [], socials = [], c
                   <p className="text-[length:var(--text-h3)] font-medium leading-none tracking-[-0.03em] [overflow-wrap:anywhere]">{brand}</p>
                 )}
               </RouterLink>
-              {note && <p className="max-w-[18rem] text-pretty text-[length:var(--text-small)] leading-[1.45] text-deep-foreground/70">{note}</p>}
+              {note && <p className="max-w-[18rem] text-pretty text-[length:var(--text-small)] leading-[1.45] text-deep-foreground/82">{note}</p>}
             </div>
 
             {(columns.length > 0 || socials.length > 0) && (
@@ -86,8 +86,8 @@ const FooterNotchReveal = ({ brand, logoSrc, note, columns = [], socials = [], c
 
           {(copyright || legal) && (
             <div className="mt-[clamp(4rem,9vw,7rem)] flex flex-col gap-[0.5rem] sm:flex-row sm:items-end sm:justify-between sm:gap-[var(--gap)]">
-              {copyright && <p className="text-[length:var(--text-small)] leading-[1.6] text-deep-foreground/60">{copyright}</p>}
-              {legal && <p className="text-[length:var(--text-small)] leading-[1.6] text-deep-foreground/60 sm:text-right">{legal}</p>}
+              {copyright && <p className="text-[length:var(--text-small)] leading-[1.6] text-deep-foreground/78">{copyright}</p>}
+              {legal && <p className="text-[length:var(--text-small)] leading-[1.6] text-deep-foreground/78 sm:text-right">{legal}</p>}
             </div>
           )}
         </motion.div>
