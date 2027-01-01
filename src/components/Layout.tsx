@@ -45,7 +45,7 @@ export default function Layout() {
       </main>
       <footer data-webild-section="Footer" data-section="footer" className="print:hidden">
         <FooterNotchReveal
-          brand="Zen Advisory"
+          brand="Zen Advisory Limited"
           note="Nairobi-based, East African expertise, Pan-African ambition."
           email="kaniaru@zenadvisory.co.ke"
           columns={[
@@ -104,7 +104,7 @@ export default function Layout() {
               href: "#"
             }
           ]}
-          copyright="© 2026 Zen Advisory. All rights reserved."
+          copyright="© 2027 Zen Advisory Limited. All rights reserved."
           legal="Privacy Policy, Terms of Use"
         />
       </footer>
